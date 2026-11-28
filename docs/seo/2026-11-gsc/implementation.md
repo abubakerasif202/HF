@@ -3,7 +3,7 @@
 ## P0 host audit: resolved before this branch, no code change
 
 - Live check on 2026-11-28: `https://hfremovalsadelaide.com.au/` and both `/contact-us/` variants return one 308 to the www canonical. Rules are in `next.config.ts`.
-- `http://hfremovalsadelaide.com.au/` takes two hops (Vercel's HTTPS upgrade, then the app host rule). **Manual:** in Vercel → Domains, set the apex to redirect to `www.hfremovalsadelaide.com.au` so the edge does it in one hop. Not changed here.
+- `http://hfremovalsadelaide.com.au/` takes two hops: Vercel's platform HTTPS upgrade on the same host, then the apex → www 308. The Vercel Domains redirect (apex 308, `.com` hosts 301 → www) was confirmed already configured on 2026-11-29. The first hop is fixed Vercel behaviour and can't be removed. No action needed.
 - All 168 sitemap URLs return 200 with self-referencing canonicals, no noindex, one H1 each and unique titles and descriptions (`technical-audit.csv`).
 - GSC shows apex impressions fell from about 8,000 a month to 3 in November 1–25 (`baseline.md`).
 
@@ -34,7 +34,7 @@ Revert the branch commit. These are metadata-only changes with no data or route 
 
 | ID | Pri | Item | Evidence / next step |
 |---|---|---|---|
-| HF-1 | P1 | Vercel apex domain redirect to www (one hop for http) | `technical-audit.csv` row 1. Needs dashboard access. |
+| HF-1 | Closed | Vercel apex domain redirect to www | Already configured (confirmed 2026-11-29). The remaining `http://` hop is Vercel's HTTPS upgrade and can't be removed. |
 | HF-2 | P2 | Hub `/areas` competes with suburb pages for Hyde Park, Toorak Gardens and Medindie | Sep–Oct: the hub took most impressions at position ~14 vs suburb pages at ~8. In November Toorak Gardens moved back to its page (87 vs 82). Monitor before changing hub copy. |
 | HF-3 | P2 | Segment the core-term CTR gap by device and country | Needs a fresh filtered GSC export. The archive has property-level device data only. |
 | HF-4 | P2 | Service pages rank 21–27 while the homepage ranks 2–5 for house/furniture head terms | Keep the homepage as owner. Do not retarget the head terms without testing; internal links with exact anchors already exist. |
