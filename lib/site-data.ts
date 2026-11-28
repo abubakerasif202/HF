@@ -457,7 +457,7 @@ export const services: ContentPage[] = [
     kind: "service",
     eyebrow: "Office & commercial removals",
     title: "Coordinate the move around your workplace",
-    description: "Office removals in Adelaide for workstations, furniture and equipment, planned around loading access and lifts. Request a free commercial moving quote.",
+    description: "Office removals in Adelaide: office furniture movers for workstations, desks and equipment, planned around loading access and lifts. Free commercial quote.",
     intro:
       "Office and commercial removals in Adelaide are planned around people and sites as much as cartons: a workplace inventory, named site contacts at both ends, building loading access and lifts, and where workstations and equipment end up.",
     highlights: ["Office furniture", "Workstations and equipment", "Access coordination", "Destination labelling"],
@@ -483,7 +483,7 @@ export const services: ContentPage[] = [
     kind: "service",
     eyebrow: "Interstate removals",
     title: "Plan your Adelaide interstate relocation",
-    description: "Interstate removalists in Adelaide with per-cubic-metre reference rates for Melbourne, Sydney, Queensland and Perth. Request a free interstate quote.",
+    description: "Interstate removalists in Adelaide for moves to and from Melbourne, Sydney, Queensland and Perth, with per-m³ reference rates. Request a free quote.",
     intro:
       "HF provides interstate removals between Adelaide and Melbourne, Sydney, Queensland and Perth, quoted from per-cubic-metre reference rates rather than local hourly units. A useful quote starts with an inventory and volume estimate, access at both ends and the destination suburb and postcode.",
     highlights: ["Adelaide interstate routes", "Per-m³ reference pricing", "Inventory and volume planning", "Packing and protection"],

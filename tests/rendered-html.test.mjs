@@ -619,6 +619,23 @@ test("target service pages lead title, H1 and description with the exact query p
   assert.equal(descriptions.size, cases.length, "service descriptions must be unique");
 });
 
+// GSC 2026-05-26..11-25: office-furniture queries ("office furniture movers",
+// "commercial furniture movers", "movers for office furniture") land on the office
+// page at positions 15-25, and inbound interstate queries ("removals to adelaide")
+// land on the homepage. These snippets name that verified scope explicitly.
+test("office and interstate snippets name office furniture and two-way routes", async () => {
+  const office = await (await render("/services/office-commercial-removals")).text();
+  const officeTitle = office.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "";
+  const officeDescription = office.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "";
+  assert.match(officeTitle, /Furniture Movers/);
+  assert.match(officeDescription, /office furniture movers/);
+  assert.match(office, /<meta property="og:title" content="Office Removals Adelaide \| Furniture Movers/);
+
+  const interstate = await (await render("/services/interstate-removals")).text();
+  const interstateDescription = interstate.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "";
+  assert.match(interstateDescription, /to and from Melbourne, Sydney, Queensland and Perth/);
+});
+
 test("adelaide-removalists is a planning guide, not a copy of the homepage", async () => {
   const html = await (await render("/adelaide-removalists")).text();
   assert.match(html, /<h1>Adelaide removalists: how to plan your move<\/h1>/i);
