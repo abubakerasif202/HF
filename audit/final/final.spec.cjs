@@ -167,7 +167,7 @@ test('quote form validation, package selection, success, failure and double-subm
   const email = form.getByLabel('Email Address');
   await email.fill('invalid-email');
   expect(await email.evaluate((input) => input.validity.typeMismatch)).toBe(true);
-  await email.fill('qa.test@hfremovalsadelaide.com.au');
+  await email.fill('qa.test@example.invalid');
 
   await form.getByLabel('Your Name').fill('QA Test');
   await form.getByLabel('Phone Number').fill('0400 000 000');
@@ -177,10 +177,12 @@ test('quote form validation, package selection, success, failure and double-subm
   await form.locator('[name="move_type"]').selectOption({ label: 'Residential (House / Unit)' });
 
   let captures = 0;
+  let capturedReference;
   await page.route('**/api/quote/capture', async (route) => {
     captures += 1;
     expect(route.request().method()).toBe('POST');
     const payload = route.request().postDataJSON();
+    capturedReference = payload.id;
     expect(payload.fields.name).toBe('QA Test');
     expect(payload.fields.moving_from).toBe('Elizabeth Vale SA');
     expect(payload.fields.moving_to).toBe('Marion SA');
@@ -189,10 +191,21 @@ test('quote form validation, package selection, success, failure and double-subm
   });
 
   let requests = 0;
+  let quoteReference;
   await page.route('https://api.web3forms.com/submit', async (route) => {
     requests += 1;
-    const payload = route.request().postData() || '';
-    for (const value of ['b3427589-09df-4f1c-abae-5b3fc3266ba5', 'New Moving Quote - HF Removals Adelaide', 'Website Quote Form', 'moving_date', 'truck_size', 'message', 'botcheck']) expect(payload).toContain(value);
+    const request = route.request();
+    const payload = await new Response(request.postDataBuffer(), {
+      headers: { "Content-Type": request.headers()["content-type"] },
+    }).formData();
+    quoteReference = payload.get('quote_reference');
+    expect(quoteReference).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(payload.get('subject')).toBe(`HF Quote | QA Test | 2099-01-01 | ${quoteReference}`);
+    expect(payload.get('replyto')).toBe('qa.test@example.invalid');
+    expect(payload.get('email')).toBe(payload.get('replyto'));
+    expect(payload.get('from_name')).toBe('HF Removals Adelaide Website');
+    expect(payload.get('form_source')).toBe('Website Quote Form');
+    for (const field of ['moving_date', 'truck_size', 'message', 'botcheck']) expect(payload.has(field)).toBe(true);
     await new Promise((resolve) => setTimeout(resolve, 150));
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
   });
@@ -205,6 +218,7 @@ test('quote form validation, package selection, success, failure and double-subm
   await page.evaluate(() => { const now = Date.now(); Date.now = () => now + 11000; });
   expect(requests).toBe(1);
   await expect.poll(() => captures).toBe(1);
+  expect(capturedReference).toBe(quoteReference);
 
   await form.getByLabel('Your Name').fill('QA Test');
   await form.getByLabel('Phone Number').fill('0400 000 000');
@@ -222,6 +236,7 @@ test('quote form validation, package selection, success, failure and double-subm
   );
   await submit.click();
   await expect(form.locator('.form-status')).toContainText('We could not confirm whether your request was received');
+  await expect(submit).toBeDisabled();
   expect(captures).toBe(1); // Provider failures must never be mirrored as delivered enquiries.
   await context.close();
 });

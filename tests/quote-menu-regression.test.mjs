@@ -9,6 +9,13 @@ before(async () => { runtime = await startServer(); browser = await chromium.lau
 after(async () => { await browser?.close(); runtime?.server.kill(); });
 
 const endpoint = "https://api.web3forms.com/submit";
+async function isolatedPage(options) {
+  const page = await browser.newPage(options);
+  await page.route(endpoint, route => route.abort());
+  await page.route("**/api/quote/capture", route => route.fulfill({ status: 201, json: { success: true } }));
+  return page;
+}
+
 async function fillQuote(page) {
   await page.locator('[name="name"]').fill("Regression Test");
   await page.locator('[name="phone"]').fill("0400000000");
@@ -24,7 +31,7 @@ async function fillQuote(page) {
 test("mobile drawer provides keyboard dismissal and preserves user focus", async () => {
   // Whole-suite runs start several Chromium instances at once; give focus assertions headroom.
   const slowExpect = expect.configure({ timeout: 15000 });
-  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  const page = await isolatedPage({ viewport: { width: 375, height: 812 } });
   try {
     await page.goto(runtime.base);
     await page.waitForLoadState("networkidle");
@@ -52,7 +59,7 @@ test("mobile drawer provides keyboard dismissal and preserves user focus", async
 });
 
 test("quote success submits once and resets only after provider confirmation", async () => {
-  const page = await browser.newPage();
+  const page = await isolatedPage();
   let requests = 0;
   let payload;
   let release;
@@ -100,7 +107,7 @@ test("quote success submits once and resets only after provider confirmation", a
 
 for (const failure of ["provider error", "API rejection", "network failure", "timeout"]) {
   test(`quote ${failure} preserves input and directs uncertain delivery to a call`, async () => {
-    const page = await browser.newPage();
+    const page = await isolatedPage();
     let requests = 0;
     if (failure === "timeout") {
       await page.addInitScript(() => {
@@ -124,17 +131,24 @@ for (const failure of ["provider error", "API rejection", "network failure", "ti
       await fillQuote(page);
       await page.locator(".form-submit").click();
       await expect(page.locator("#quote-form-status")).toContainText("could not confirm whether");
-      await expect(page.locator("#quote-form-status")).toContainText("before trying again");
+      await expect(page.locator("#quote-form-status")).toContainText("to check its status");
       await expect(page.locator('[name="name"]')).toHaveValue("Regression Test");
       await expect(page.locator('[name="email"]')).toHaveValue("regression@example.invalid");
-      await expect(page.locator(".form-submit")).toBeEnabled();
+      const status = page.locator("#quote-form-status");
+      const reference = (await status.textContent()).match(/[0-9a-f-]{36}/i)?.[0];
+      assert.ok(reference);
+      await expect(page.locator(".form-submit")).toBeDisabled();
+      await page.reload();
+      await fillQuote(page);
+      await page.locator(".form-submit").click();
+      await expect(status).toContainText(reference);
       assert.equal(requests, 1);
     } finally { await page.close(); }
   });
 }
 
 test("tripped honeypot sends nothing, never claims success and shows the generic failure message", async () => {
-  const page = await browser.newPage();
+  const page = await isolatedPage();
   let requests = 0;
   await page.route(endpoint, async route => { requests++; await route.abort(); });
   await page.route("**/api/quote/capture", async route => { requests++; await route.abort(); });
@@ -154,7 +168,7 @@ test("tripped honeypot sends nothing, never claims success and shows the generic
 });
 
 test("truck card selection flows into the quote form radio and the submitted lead", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await isolatedPage({ viewport: { width: 1280, height: 900 } });
   let payload;
   await page.route(endpoint, async route => {
     payload = route.request().postData();
@@ -182,7 +196,7 @@ test("truck card selection flows into the quote form radio and the submitted lea
 });
 
 test("truck chosen on the homepage persists into the booking wizard and its availability request", async (t) => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await isolatedPage({ viewport: { width: 390, height: 844 } });
   const availabilityUrls = [];
   await page.route("**/api/booking/fleet", route => route.fulfill({ contentType: "application/json", body: JSON.stringify({ unavailablePackageIds: [] }) }));
   await page.route("**/api/booking/availability**", async route => {
@@ -219,7 +233,7 @@ test("truck chosen on the homepage persists into the booking wizard and its avai
 });
 
 test("a truck class with no active vehicle is shown as unavailable with a customer-safe message", async (t) => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await isolatedPage({ viewport: { width: 390, height: 844 } });
   await page.route("**/api/booking/fleet", route => route.fulfill({ contentType: "application/json", body: JSON.stringify({ unavailablePackageIds: ["small-8t-2men"] }) }));
   try {
     await page.goto(`${runtime.base}/book?package=small-8t-2men`);
@@ -230,5 +244,76 @@ test("a truck class with no active vehicle is shown as unavailable with a custom
     await expect(page.getByRole("button", { name: "Continue" })).toBeDisabled();
     const text = await page.locator("main").innerText();
     assert.doesNotMatch(text, /database|vehicle_type|configure/i);
+  } finally { await page.close(); }
+});
+
+test("four packages keep their rates and same-customer enquiries have independent subjects", async () => {
+  const subjects = new Set();
+  for (const [id, rate] of [["hr-16t-2men", 7900], ["mr-12t-2men", 7400], ["small-8t-2men", 6900], ["3-men", 9900]]) {
+    const page = await isolatedPage();
+    let fields;
+    let capture;
+    await page.route("**/api/quote/capture", async route => {
+      capture = route.request().postDataJSON();
+      await route.fulfill({ status: 201, json: { success: true } });
+    });
+    await page.route(endpoint, async route => {
+      fields = await new Response(route.request().postDataBuffer(), { headers: { "Content-Type": route.request().headers()["content-type"] } }).formData();
+      await route.fulfill({ json: { success: true } });
+    });
+    try {
+      await page.goto(id === "3-men" ? `${runtime.base}/contact` : runtime.base);
+      await fillQuote(page);
+      await page.locator(`input[type="radio"][name="truck_package_id"][value="${id}"]`).check();
+      await page.locator(".form-submit").click();
+      await expect(page.locator("#quote-form-status")).toContainText("quote request has been received");
+      await expect.poll(() => capture?.id).toBe(fields.get("quote_reference"));
+      assert.equal(fields.get("rate_per_30_min_cents"), String(rate));
+      assert.equal(fields.get("truck_package_id"), id);
+      assert.equal(fields.get("replyto"), fields.get("email"));
+      assert.equal(capture.fields.email, fields.get("replyto"));
+      assert.equal(fields.get("from_name"), "HF Removals Adelaide Website");
+      const reference = fields.get("quote_reference");
+      assert.match(reference, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+      const subject = fields.get("subject");
+      assert.equal(subject, `HF Quote | Regression Test | 2099-01-01 | ${reference}`);
+      subjects.add(subject);
+    } finally { await page.close(); }
+  }
+  assert.equal(subjects.size, 4);
+});
+
+test("a retry after a local preflight failure reuses the unsent UUID", async () => {
+  const page = await isolatedPage();
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    let failed = false;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "hf:pending-quote-reference" && !failed) {
+        failed = true;
+        this.setItem("test:first-attempt", value);
+        throw new Error("Mocked storage write failure");
+      }
+      return setItem.call(this, key, value);
+    };
+  });
+  let requests = 0;
+  let fields;
+  await page.route(endpoint, async route => {
+    requests++;
+    fields = await new Response(route.request().postDataBuffer(), { headers: { "Content-Type": route.request().headers()["content-type"] } }).formData();
+    await route.fulfill({ json: { success: true } });
+  });
+  try {
+    await page.goto(runtime.base);
+    await fillQuote(page);
+    const submit = page.locator(".form-submit");
+    await submit.click();
+    await expect(page.locator("#quote-form-status")).toContainText("before trying again");
+    assert.equal(requests, 0);
+    await submit.click();
+    await expect(page.locator("#quote-form-status")).toContainText("quote request has been received");
+    assert.equal(requests, 1);
+    assert.equal(fields.get("quote_reference"), await page.evaluate(() => sessionStorage.getItem("test:first-attempt")));
   } finally { await page.close(); }
 });

@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { areas, business, findMovingPackage, interstatePricing, interstateRoutes, quoteFormEndpoint, services, truckPricing, web3FormsAccessKey, type MovingPackageId } from "../../lib/site-data";
+import { quoteReferencePattern, setQuoteEnvelope } from "../../lib/quote-envelope";
 import { setSelectedTruck, useSelectedTruck } from "../../lib/truck-selection";
 import { AB_STUDIO_URL } from "./ABDeveloperCredit";
 import { TruckHiddenFields, TruckPicker } from "./TruckPicker";
@@ -455,6 +456,8 @@ function getAdelaideDateInputValue(date = new Date()) {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+const pendingQuoteKey = "hf:pending-quote-reference";
+
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
   const [form, setForm] = useState<FormDataShape>(() => createEmptyForm());
@@ -465,6 +468,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [statusKind, setStatusKind] = useState<"success" | "error" | "info">("info");
   const submitting = useRef(false);
   const quoteAttempt = useRef<string | null>(null);
+  const [uncertainReference, setUncertainReference] = useState<string | null>(null);
   const lastSuccess = useRef(0);
   const earliestDate = getAdelaideDateInputValue();
   const melbourneRate = interstatePricing.find((route) => route.slug === "adelaide-melbourne")!;
@@ -505,6 +509,12 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
     setStatusKind("info");
     setStatus("Submitting your move details securely…");
 
+    let dispatchedReference: string | null = null;
+    const showUncertain = (reference: string) => {
+      setUncertainReference(reference);
+      setStatusKind("error");
+      setStatus(`We could not confirm whether your request was received. Please call ${business.phones[0].display} to check its status. Your reference is ${reference}.`);
+    };
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
@@ -516,19 +526,40 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         throw new Error("suppressed");
       }
       const formData = new FormData(event.currentTarget);
-      if (!quoteAttempt.current) quoteAttempt.current = crypto.randomUUID();
-      formData.set("quote_reference", quoteAttempt.current);
+      const pendingReference = window.sessionStorage.getItem(pendingQuoteKey);
+      if (pendingReference && quoteReferencePattern.test(pendingReference)) {
+        showUncertain(pendingReference);
+        return;
+      }
+      const reference = quoteAttempt.current ?? crypto.randomUUID();
+      if (!setQuoteEnvelope(formData, reference)) {
+        setStatusKind("error");
+        setStatus("Please check your name, email address and moving date before submitting.");
+        return;
+      }
+      quoteAttempt.current = reference;
       formData.set("source_page", `${window.location.origin}${window.location.pathname}`);
       formData.set("botcheck", "");
       formData.set("moving_date", form.date);
       formData.set("truck_size", form.tab === "local" && selectedTruck ? findMovingPackage({ id: selectedTruck })?.name ?? "" : "");
       formData.set("message", form.details);
 
+      // Set the marker before handing off to the provider; a timeout, navigation
+      // or lost response cannot tell us whether the provider accepted the POST.
+      window.sessionStorage.setItem(pendingQuoteKey, reference);
+      dispatchedReference = reference;
       const response = await fetch(quoteFormEndpoint, { method: "POST", body: formData, signal: controller.signal });
 
       const data: { success?: boolean; message?: string } = await response.json();
-      if (!response.ok || !data.success) {
+      if (!response.ok || data.success !== true) {
         throw new Error(data.message || `Web3Forms returned ${response.status}`);
+      }
+
+      dispatchedReference = null;
+      try {
+        window.sessionStorage.removeItem(pendingQuoteKey);
+      } catch {
+        // Keep the conservative marker if the browser cannot clear storage.
       }
 
       // After Web3Forms confirms submission, mirror this enquiry to the admin CRM.
@@ -551,7 +582,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         keepalive: true,
-        body: JSON.stringify({ id: quoteAttempt.current, fields: capturedFields }),
+        body: JSON.stringify({ id: reference, fields: capturedFields }),
       }).catch(() => {
         // The Web3Forms email still contains the customer enquiry.
       });
@@ -567,8 +598,12 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       setStatusKind("success");
       setStatus("Thank you! Your moving quote request has been received. Our HF Removals Adelaide team will review your details and contact you to discuss your move. This is an enquiry confirmation, not a confirmed moving booking.");
     } catch {
-      setStatusKind("error");
-      setStatus(`We could not confirm whether your request was received. Please call ${business.phones[0].display} before trying again.`);
+      if (dispatchedReference) {
+        showUncertain(dispatchedReference);
+      } else {
+        setStatusKind("error");
+        setStatus(`We could not confirm whether your request was received. Please call ${business.phones[0].display} before trying again.`);
+      }
     } finally {
       window.clearTimeout(timeout);
       submitting.current = false;
@@ -578,7 +613,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <form
-      action={quoteFormEndpoint}
       method="POST"
       acceptCharset="UTF-8"
       className={`quote-form ${compact ? "quote-form-compact" : ""}`}
@@ -589,11 +623,12 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         setStatus("Please complete the required fields and correct any highlighted values.");
       }}
     >
+      <noscript>
+        Online quote requests require JavaScript. Please call <a href={business.phones[0].href}>{business.phones[0].display}</a> to request a quote.
+        <style>{".quote-form .form-submit { display: none; }"}</style>
+      </noscript>
       <input type="hidden" name="access_key" value={web3FormsAccessKey} />
-      <input type="hidden" name="subject" value="New Moving Quote - HF Removals Adelaide" />
       <input type="hidden" name="form_source" value="Website Quote Form" />
-      <input type="hidden" name="replyto" value={form.email} />
-      <input type="hidden" name="from_name" value="HF Removals Adelaide Website" />
       <input type="hidden" name="source_page" value={`${business.domain}${pathname}`} />
       <input type="hidden" name="move_category" value={form.tab === "interstate" ? "Interstate Move" : "Local Adelaide Move"} />
       <div className="form-header-badge">
@@ -795,7 +830,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         </fieldset>
       </details>
 
-      <button className="button button-ruby form-submit" type="submit" disabled={loading} aria-busy={loading}>
+      <button className="button button-ruby form-submit" type="submit" disabled={loading || uncertainReference !== null} aria-busy={loading}>
         <span>{loading ? "Sending..." : "Get My Free Quote"}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
       </button>
