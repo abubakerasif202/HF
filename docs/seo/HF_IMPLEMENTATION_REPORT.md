@@ -6,7 +6,6 @@ Branch `seo/organic-lead-growth-2026-12` from `7fd40ee`. Not merged, not deploye
 
 | Change | Files | Why |
 |---|---|---|
-| Minimum-charge examples on `/pricing` | `app/components/Site.tsx`, `app/globals.css` | Price and cost searches; figures derive from the published rate constants |
 | `/pricing` link to office removals | `app/components/Site.tsx` | The pricing page showed commercial rates without linking to the service |
 | `phone_click`, `quote_form_start` | `lib/contact-analytics.ts`, `app/components/ContactTracking.tsx` | Enquiry intent was not measured |
 | Weekly private report | `scripts/seo/` | Separate real losses from blended averages |
@@ -19,7 +18,7 @@ Homepage metadata; area copy; price amounts; quote submission, Web3Forms, CRM ca
 
 ## Before merge
 
-Confirm in the admin pricing screen that the live weekend and public-holiday multipliers are both 1.0. Admins can edit them, and the live values were not checked. If either differs, the pricing page and the new minimum-charge examples must say so first.
+Confirm in the admin pricing screen that the live weekend and public-holiday multipliers are both 1.0. Admins can edit them, and the live values were not checked. If either differs, the pricing page must say so first.
 
 Check the GST wording with your accountant. Australian Consumer Law generally requires prices shown to household customers to be the total including GST. If GST is added on top for them, show GST-inclusive prices instead of this note.
 

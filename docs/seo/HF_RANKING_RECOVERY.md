@@ -48,5 +48,5 @@ No Google update is claimed as a cause.
 | Date | Page | Change | Review on |
 |---|---|---|---|
 | 2026-11-28 | office removals, interstate | Snippets (PR #35) | 2026-12-26 |
-| 2026-12-08 (not deployed) | pricing | Minimum-charge examples, office link | 28 days after deploy |
+| 2026-12-08 (not deployed) | pricing | Office removals link | 28 days after deploy |
 | 2026-12-08 (not deployed) | interstate | Sydney, Queensland, Perth retired | 28 days after deploy |

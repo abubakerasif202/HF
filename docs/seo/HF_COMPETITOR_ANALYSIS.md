@@ -23,7 +23,7 @@ Aggregators and communities (FindAMover, Airtasker, Muval, Localsearch, Reddit) 
 ## Gaps for HF
 
 - Office competitors lead with project management and after-hours work. HF has confirmed after-hours loading; named case studies are missing.
-- Price searches are won by cost guides. HF now shows exact minimum charges.
+- Price searches are won by cost guides. HF shows its rates and terms but no worked cost example.
 - HF's verified rating is its strongest differentiator in snippets.
 
 ## Legitimate authority opportunities

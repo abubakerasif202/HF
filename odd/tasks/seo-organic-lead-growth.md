@@ -17,7 +17,7 @@ Branch `seo/organic-lead-growth-2026-12` from `origin/main` 7fd40ee. Delivery: s
 
 ## Tasks
 
-- T1 (S1) pricing minimum-charge examples. Inline. Done: 671316f, 8be6dc9, 6fb9835.
+- T1 (S1) pricing minimum-charge examples. Inline. Done: 671316f, 8be6dc9, 6fb9835. Removed later on owner instruction (L3).
 - T2 (S2) pricing page link to the office removals page. Inline. Done: 671316f.
 - T3 (S3, S4) phone_click and quote_form_start events. Inline. Done: 671316f.
 - T4 (S5) private weekly report script. Inline. Done: c7031f9.
@@ -33,3 +33,4 @@ Branch `seo/organic-lead-growth-2026-12` from `origin/main` 7fd40ee. Delivery: s
 - Evidence: RED then GREEN for pricing and event tests; browser suite caught a 320px overflow, screenshots caught two more layout defects, all fixed. Hero-reveal LCP hypothesis rejected by local A/B.
 - Delivery: PR #38 (single PR), CI verify and Vercel passed. Review assessment: medium, not due (under budget). Not merged. Merge condition: confirm live weekend and holiday multipliers are 1.0. Fix commits after the first slice: 9e11c5c and two docs commits.
 - L2 (2026-12-08): "remove syd qld perth also near prices write very small without gst". RED observed for both new tests before the change. Meta descriptions and booking emails carry no GST note.
+- L3 (2026-12-08): "remove the minimum move table". S1 withdrawn; the office link stays.
