@@ -405,6 +405,11 @@
 .rate-glance th, .rate-glance td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-gold); }
 .rate-glance thead th { color: var(--hf-gold-300); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .rate-glance td strong { color: var(--hf-white); font-size: 1.05rem; }
+/* Narrow phones: leave slack for wider platform fonts so the table never overflows. */
+@media (max-width: 400px) {
+  .rate-glance th, .rate-glance td { padding-inline: 6px; }
+  .rate-glance thead th { letter-spacing: 0.03em; }
+}
 
 /* ---------- Truck picker (quote form + booking wizard) ---------- */
 .truck-picker { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }

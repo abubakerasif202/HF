@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { areas, business, ContentPage, hfImages, entryLocalRate, googleReviews, guides, interstatePricing, interstateRoutes, localPricing, services, standardMoveFaqs, truckPricing } from "../../lib/site-data";
+import { ContactTracking } from "./ContactTracking";
 import { hfServiceAreaRecords } from "../../lib/hf-service-areas";
 import { ABDeveloperCredit } from "./ABDeveloperCredit";
 import { contentTrail, homeCrumb, sectionCrumbs, staticCrumbLabels, type Crumb } from "../../lib/breadcrumbs";
@@ -8,6 +9,7 @@ import { HeroFleetPanel, TruckFitSection, TruckSection } from "./FleetSections";
 import { ReviewMilestoneCard } from "./ReviewMilestoneCard";
 import { CrewUpgradeNote, TruckCards } from "./TruckChooser";
 import { BookNowButton, Header, MobileStickyCta, MotionExperience, QuoteForm, SideQuoteTab, UtilityBar } from "./SiteClient";
+import { GstNote } from "./GstNote";
 
 const [HR_TRUCK, MR_TRUCK, SMALL_TRUCK] = truckPricing;
 const HERO_STORY = [
@@ -91,7 +93,7 @@ function TrustBar() {
         </svg>
       ),
       title: "Transparent Rates",
-      desc: `From ${entryLocalRate.halfHour}/30min · Scope confirmed in quote`,
+      desc: <>From {entryLocalRate.halfHour}/30min <GstNote /> · Scope confirmed in quote</>,
     },
     {
       icon: (
@@ -227,7 +229,7 @@ const servicePhotos = [
     src: "/images/hf-interstate-premium.webp",
     href: "/services/interstate-removals",
     label: "Interstate Removals",
-    copy: "Long-distance moving connecting Adelaide to Melbourne, Sydney, Brisbane, and Perth.",
+    copy: "Long-distance moving between Adelaide and Melbourne.",
     alt: "HF Removals Adelaide truck parked at a home while two movers carry a sofa to the door",
   },
 ] as const;
@@ -334,7 +336,7 @@ function PricingSection({ showTrucks = true }: { showTrucks?: boolean } = {}) {
         <SectionHeading
           eyebrow="Transparent Billing Rates"
           title={<>Published Reference Rates, <em>Clearly Explained</em></>}
-          copy="Local Adelaide moves use published 30-minute billing increments. Interstate routes below show supplied per-cubic-metre reference rates."
+          copy="Local Adelaide moves use published 30-minute billing increments. The interstate table below shows the supplied per-cubic-metre reference rate."
         />
         {showTrucks ? (
           <>
@@ -349,8 +351,8 @@ function PricingSection({ showTrucks = true }: { showTrucks?: boolean } = {}) {
                 <tr>
                   <th scope="col">Truck</th>
                   <th scope="col">Crew</th>
-                  <th scope="col">Per 30 min</th>
-                  <th scope="col">Per hour</th>
+                  <th scope="col">Per 30 min <GstNote /></th>
+                  <th scope="col">Per hour <GstNote /></th>
                 </tr>
               </thead>
               <tbody>
@@ -384,7 +386,7 @@ function PricingSection({ showTrucks = true }: { showTrucks?: boolean } = {}) {
             <p className="eyebrow">Interstate Volume Pricing</p>
             <h3>Route Reference Rates</h3>
             <p>Calculated per cubic metre (m³); final pricing depends on the confirmed route, volume and move scope.</p>
-            <a className="button button-ruby" href="/interstate">View All Routes</a>
+            <a className="button button-ruby" href="/interstate">View Interstate Route</a>
           </div>
           <div className="table-routes">
             {interstatePricing.map((item) => (
@@ -396,6 +398,7 @@ function PricingSection({ showTrucks = true }: { showTrucks?: boolean } = {}) {
                 <div className="route-cost">
                   <strong>{item.price}</strong>
                   <small>{item.unit}</small>
+                  <GstNote />
                 </div>
               </a>
             ))}
@@ -778,7 +781,7 @@ export function Footer() {
           <a href="/adelaide-removalists">Adelaide Metro Overview</a>
         </div>
         <div>
-          <h3>Interstate Routes</h3>
+          <h3>Interstate</h3>
           {interstateRoutes.map((item) => (
             <a href={`/interstate/${item.slug}`} key={item.slug}>{item.eyebrow}</a>
           ))}
@@ -811,6 +814,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <Footer />
       <SideQuoteTab />
       <MobileStickyCta />
+      <ContactTracking />
     </>
   );
 }
@@ -1006,7 +1010,7 @@ function PageHero({
           <div className="route-price">
             <span>Reference Rate</span>
             <strong>{price}</strong>
-            <p>{unit}</p>
+            <p>{unit} <GstNote /></p>
             <small>Final cost depends on volume and scope.</small>
           </div>
         ) : media ? (
@@ -1158,9 +1162,6 @@ function relatedLinksFor(page: ContentPage): RelatedLink[] {
   if (page.slug === "interstate-removals") {
     return [
       { href: "/interstate/adelaide-melbourne", label: "Adelaide to Melbourne removals", description: "Review the Melbourne route reference rate and inventory requirements." },
-      { href: "/interstate/adelaide-sydney", label: "Adelaide to Sydney removals", description: "Prepare destination access and a useful volume estimate." },
-      { href: "/interstate/adelaide-queensland", label: "Adelaide to Queensland removals", description: "Add the destination city, suburb and postcode to the enquiry." },
-      { href: "/interstate/adelaide-perth", label: "Adelaide to Perth removals", description: "Plan bulky items, protection and longer-distance access." },
       { href: "/guides/preparing-interstate-move", label: "Prepare for an interstate move", description: "Use the inventory, route and packing checklist before requesting a quote." },
       { href: "/guides/estimate-moving-volume", label: "How to estimate moving volume", description: "Turn your room-by-room inventory into a cubic-metre estimate." },
       { href: "/services/residential-removals", label: "House removals in Adelaide", description: "Moving a whole home? Plan rooms, access and truck choice for the local leg." },
@@ -1342,7 +1343,7 @@ export function DetailPage({ page }: { page: ContentPage }) {
             {page.kind === "service" && (page.slug === "residential-removals" || page.slug === "furniture-removals") && (
               <article>
                 <h2>{page.slug === "residential-removals" ? "House moving rates and minimum charges" : "Furniture moving rates and minimum charges"}</h2>
-                <p>Local rates start from {entryLocalRate.halfHour} per 30 minutes. A 3-hour minimum service plus a separate 1-hour call-out fee apply, including selected-item moves. Your truck, crew, inventory and access affect the quote.</p>
+                <p>Local rates start from {entryLocalRate.halfHour} per 30 minutes <GstNote />. A 3-hour minimum service plus a separate 1-hour call-out fee apply, including selected-item moves. Your truck, crew, inventory and access affect the quote.</p>
                 <p><a href="/pricing">Compare truck and crew rates and minimum charges</a>, then <a href="/#quote">request a quote for your move</a>.</p>
               </article>
             )}
@@ -1379,9 +1380,9 @@ export function ListingPage({ kind }: { kind: "services" | "areas" | "interstate
       items: areas,
     },
     interstate: {
-      eyebrow: "Interstate routes",
+      eyebrow: "Interstate route",
       title: "Interstate removalists from Adelaide",
-      description: "Melbourne, Sydney, Queensland and Perth routes in either direction, quoted from per-m³ reference rates. Prepare your inventory and access details for a quote.",
+      description: "Adelaide to Melbourne moves in either direction, quoted from a per-m³ reference rate. Prepare your inventory and access details for a quote.",
       items: interstateRoutes,
     },
     guides: {
@@ -1422,6 +1423,7 @@ export function StaticPage({ type }: { type: "about" | "contact" | "pricing" | "
           <div className="container">
             <div className="editorial-sections">
               <CommercialPricing />
+              <p>Moving a workplace? See how we plan <a href="/services/office-commercial-removals">office removals in Adelaide</a>.</p>
               <article><h2>How your local removalist cost is calculated</h2><p>Choose the truck that suits your move. A 3-hour minimum service and a separate 1-hour call-out fee apply at the selected package rate. The call-out covers truck fuel and basic transport charges; it is not an extra hour of moving labour. Additional service time is billed in 30-minute increments. The final price is calculated after the move is completed.</p></article>
               <article><h2>What affects the time needed for your move?</h2><p>Prepare a room-by-room inventory, including garage and outdoor items. Tell HF about stairs, lift bookings, parking, the distance between the truck and each door, and furniture that needs special access planning. Loading, travel between addresses and unloading all need to be considered when discussing your move scope.</p></article>
               <article><h2>Compare the crew and packing requirements</h2><p>Choose from the 16 ton HR, 12 ton MR or 8 ton Small truck, each with a 2-man crew, with a third mover available on request. Share your property size and inventory so the truck can be matched to the load rather than chosen on price alone. Tell HF which items are already packed and whether you need <a href="/services/packing-unpacking">packing and unpacking support</a>, so the scope can be confirmed.</p></article>

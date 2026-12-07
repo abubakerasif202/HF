@@ -114,7 +114,7 @@ test("renders service, area, route, guide and contact routes", async () => {
   const paths = [
     ["/services/residential-removals", /House Removals Adelaide/i],
     ["/areas/salisbury", /Coordinate homes, units and workplaces/i],
-    ["/interstate/adelaide-perth", /\$186\.06/i],
+    ["/interstate/adelaide-melbourne", /\$119\.43/i],
     ["/guides/office-relocation-checklist", /Office Relocation Checklist/i],
     ["/contact", /Talk to HF Removals Adelaide/i],
   ];
@@ -203,7 +203,7 @@ test("keeps verified rates, coverage wording and canonical route inventory centr
   assert.match(data, /ratePer30MinCents: 7900/);
   assert.match(data, /ratePer30MinCents: 9900/);
   assert.match(data, /\$119\.43/);
-  assert.match(data, /\$186\.06/);
+  assert.doesNotMatch(data, /\$130\.19|\$164\.04|\$186\.06/);
   assert.match(data, /per m³/);
   assert.match(data, /Up to \$1,000,000 Public Liability & Transit Insurance/);
   assert.match(data, /rating: 5\.0/);
@@ -503,7 +503,7 @@ test("inner pages link back to the homepage with varied removalist anchors", asy
     ["/areas/unley-park", "Local Adelaide removalists"],
     ["/services/furniture-removals", "Removalists in Adelaide"],
     ["/guides/adelaide-moving-checklist", "Our Adelaide removalists"],
-    ["/interstate/adelaide-perth", "Our Adelaide removalists"],
+    ["/interstate/adelaide-melbourne", "Our Adelaide removalists"],
   ]) {
     const related = relatedLinksHtml(await (await render(path)).text());
     assert.match(related, relatedAnchor("/", label), `${path} should link home as "${label}"`);
@@ -630,7 +630,7 @@ test("office and interstate snippets name office furniture and two-way routes", 
 
   const interstate = await (await render("/services/interstate-removals")).text();
   const interstateDescription = interstate.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "";
-  assert.match(interstateDescription, /to and from Melbourne, Sydney, Queensland and Perth/);
+  assert.match(interstateDescription, /to and from Melbourne, with a per-m³ reference rate/);
 });
 
 test("adelaide-removalists is a planning guide, not a copy of the homepage", async () => {
@@ -659,5 +659,32 @@ test("local service search descriptions and pricing links disclose minimum charg
       assert.match(html, /href="\/pricing"[^>]*>Compare truck and crew rates and minimum charges<\/a>/);
       assert.match(html, /including selected-item moves/);
     }
+  }
+});
+
+test("pricing page links to office removals without a minimum-charge totals table", async () => {
+  const html = (await (await render("/pricing")).text()).replace(/<!-- -->/g, "");
+  assert.doesNotMatch(html, /What a minimum local move costs/);
+  assert.match(html, /href="\/services\/office-commercial-removals">office removals in Adelaide<\/a>/);
+});
+
+test("Sydney, Queensland and Perth routes are retired and redirect to the interstate service", async () => {
+  const target = "https://www.hfremovalsadelaide.com.au/services/interstate-removals";
+  for (const slug of ["adelaide-sydney", "adelaide-queensland", "adelaide-perth", "adelaide-brisbane", "adelaide-western-sydney"]) {
+    const response = await render(`/interstate/${slug}`, { redirect: "manual" });
+    assert.equal(response.status, 308, slug);
+    assert.equal(response.headers.get("location"), target, slug);
+  }
+  const retired = /Sydney(?!\/)|Queensland|Brisbane|Perth/;
+  for (const path of ["/", "/pricing", "/interstate", "/interstate/adelaide-melbourne", "/services/interstate-removals", "/services/backloading", "/guides/preparing-interstate-move", "/sitemap.xml"]) {
+    const body = await (await render(path)).text();
+    assert.doesNotMatch(body.replaceAll("Australia/Sydney", ""), retired, path);
+  }
+});
+
+test("published prices carry a small GST note", async () => {
+  for (const path of ["/", "/pricing", "/interstate/adelaide-melbourne"]) {
+    const html = await (await render(path)).text();
+    assert.match(html, /<small class="gst-note">excl\. GST<\/small>/, path);
   }
 });

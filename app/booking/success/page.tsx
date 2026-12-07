@@ -1,3 +1,4 @@
+import { GstNote } from "../../components/GstNote";
 import Link from "next/link";
 import { isBookingSystemLive } from "../../../lib/server/config.ts";
 import { getBookingByAccessToken } from "../../../lib/server/booking-repo.ts";
@@ -87,7 +88,7 @@ export default async function BookingSuccessPage({ searchParams }: { searchParam
       </dl>
 
       <p className="mt-6 text-xs text-neutral-500">
-        Your final price is calculated after your move is completed. 3-hour minimum service + 1-hour call-out fee.
+        <GstNote /> Your final price is calculated after your move is completed. 3-hour minimum service + 1-hour call-out fee.
         The call-out covers truck fuel and basic transport charges. Additional service time is billed in 30-minute
         increments at your selected package rate.
       </p>

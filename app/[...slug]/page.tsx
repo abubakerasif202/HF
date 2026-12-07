@@ -19,7 +19,7 @@ const staticPages: Record<string, { type: "about" | "contact" | "pricing" | "ade
 const listingPages: Record<string, { kind: ListingKind; title: string; description: string }> = {
   services: { kind: "services", title: "Adelaide Moving Services", description: "House, furniture, office, interstate, backloading and packing services from HF Removals Adelaide. Compare your options and request a quote." },
   areas: { kind: "areas", title: "Adelaide Service Areas", description: "Move planning information for listed HF Removals Adelaide service areas." },
-  interstate: { kind: "interstate", title: "Interstate Removalists from Adelaide", description: "Interstate removalists from Adelaide to Melbourne, Sydney, Queensland and Perth, with per-m³ reference rates. Compare routes and request a free quote." },
+  interstate: { kind: "interstate", title: "Interstate Removalists from Adelaide", description: "Interstate removalists from Adelaide to Melbourne and back, with a per-m³ reference rate. Send your inventory and request a free quote." },
   guides: { kind: "guides", title: "Moving Guides", description: "Practical moving, packing, pricing, apartment, office and interstate guides." },
 };
 
@@ -127,7 +127,7 @@ export default async function ContentRoute({ params }: Props) {
     "@graph": [
       page.kind === "guide"
         ? { "@type": "Article", headline: page.title, description: page.description, mainEntityOfPage: canonical(path), publisher: { "@id": `${business.domain}/#business` } }
-        : { "@type": "Service", "@id": `${canonical(path)}#service`, name: page.eyebrow, serviceType: page.eyebrow, description: page.description, url: canonical(path), provider: { "@id": `${business.domain}/#business` }, ...(page.kind === "service" ? { areaServed: { "@type": "Place", name: page.slug === "interstate-removals" || page.slug === "backloading" ? "Adelaide and interstate Australia" : "Adelaide metropolitan area" } } : page.kind === "area" ? { areaServed: page.eyebrow.replace(/ removals| moving support/i, "") } : {}) },
+        : { "@type": "Service", "@id": `${canonical(path)}#service`, name: page.eyebrow, serviceType: page.eyebrow, description: page.description, url: canonical(path), provider: { "@id": `${business.domain}/#business` }, ...(page.kind === "service" ? { areaServed: { "@type": "Place", name: page.slug === "interstate-removals" || page.slug === "backloading" ? "Adelaide and Melbourne" : "Adelaide metropolitan area" } } : page.kind === "area" ? { areaServed: page.eyebrow.replace(/ removals| moving support/i, "") } : {}) },
       { "@type": "WebPage", "@id": `${canonical(path)}#webpage`, url: canonical(path), name: contentTitle(page), description: page.description, isPartOf: { "@id": `${business.domain}/#website` } },
       ...(page.faqs.length ? [{ "@type": "FAQPage", "@id": `${canonical(path)}#faq`, mainEntity: page.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }] : []),
       breadcrumbSchema(contentTrail(page), canonical, canonical(path)),

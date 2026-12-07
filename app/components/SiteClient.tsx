@@ -7,6 +7,7 @@ import { quoteReferencePattern, setQuoteEnvelope } from "../../lib/quote-envelop
 import { setSelectedTruck, useSelectedTruck } from "../../lib/truck-selection";
 import { AB_STUDIO_URL } from "./ABDeveloperCredit";
 import { TruckHiddenFields, TruckPicker } from "./TruckPicker";
+import { GstNote } from "./GstNote";
 
 
 declare global {
@@ -328,11 +329,11 @@ export function Header() {
                   </a>
                 </div>
                 <div>
-                  <span className="dropdown-col-title">Interstate Routes</span>
+                  <span className="dropdown-col-title">Interstate</span>
                   {interstateRoutes.map((item) => (
                     <a key={item.slug} href={`/interstate/${item.slug}`} className="nav-dropdown-item">
                       <strong>{item.eyebrow}</strong>
-                      <small>{item.price} {item.unit}</small>
+                      <small>{item.price} {item.unit} <GstNote /></small>
                     </a>
                   ))}
                 </div>
@@ -472,8 +473,6 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const lastSuccess = useRef(0);
   const earliestDate = getAdelaideDateInputValue();
   const melbourneRate = interstatePricing.find((route) => route.slug === "adelaide-melbourne")!;
-  const sydneyRate = interstatePricing.find((route) => route.slug === "adelaide-sydney")!;
-  const queenslandRate = interstatePricing.find((route) => route.slug === "adelaide-queensland")!;
 
   const update = (field: Exclude<keyof FormDataShape, "services">, value: string) =>
     setForm((current) => ({ ...current, [field]: value }));
@@ -681,14 +680,14 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             </svg>
             <strong>Standard local rates:</strong> {truckPricing.map((truck, index) => (
               <span key={truck.id}>{index > 0 && " · "}{truck.name} <em>{truck.halfHour} / 30 min</em></span>
-            ))} · Final quote confirms the move scope
+            ))} <GstNote /> · Final quote confirms the move scope
           </p>
         ) : (
           <p>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "5px" }}>
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
-            <strong>Interstate Reference:</strong> Melbourne from <em>{melbourneRate.price}/{melbourneRate.unit.replace("per ", "")}</em> · Sydney from <em>{sydneyRate.price}/{sydneyRate.unit.replace("per ", "")}</em> · Queensland from <em>{queenslandRate.price}/{queenslandRate.unit.replace("per ", "")}</em>
+            <strong>Interstate Reference:</strong> Melbourne from <em>{melbourneRate.price}/{melbourneRate.unit.replace("per ", "")}</em> <GstNote />
           </p>
         )}
       </div>

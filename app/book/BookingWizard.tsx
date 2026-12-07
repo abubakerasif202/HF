@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { trackBookingEvent } from "../../lib/booking-analytics";
 import { crewUpgradeImage, crewUpgradePricing, formatAud, isBookablePackageId, minimumServiceMinutes, truckPricing, TRUCK_UNAVAILABLE_MESSAGE, type MovingPackageId } from "../../lib/site-data";
+import { GstNote } from "../components/GstNote";
 import { setSelectedTruck, useSelectedTruck } from "../../lib/truck-selection";
 import Image from "next/image";
 import { TruckPicker } from "../components/TruckPicker";
@@ -280,7 +281,7 @@ export function BookingWizard() {
           <strong>{selectedPackage.name}{selectedPackage.capacity ? ` — ${selectedPackage.capacity}` : ""}</strong>
           <span>{selectedPackage.crewLabel}</span>
           <span className="wizard-truck-rate"><b>{selectedPackage.halfHour}</b> / 30 min</span>
-          <span>{selectedPackage.hourly}/hr</span>
+          <span>{selectedPackage.hourly}/hr <GstNote /></span>
         </p>
       )}
 
@@ -302,7 +303,7 @@ export function BookingWizard() {
           <div className="rounded-lg bg-neutral-50 px-4 py-3 text-sm text-neutral-600">
             <p><strong>Minimum service:</strong> {minimumServiceMinutes / 60} hours</p>
             <p className="mt-1">
-              <strong>Call-out:</strong> 1 hour{selectedPackage ? ` — ${selectedPackage.callout}` : " at your selected truck rate"}
+              <strong>Call-out:</strong> 1 hour{selectedPackage ? ` — ${selectedPackage.callout}` : " at your selected truck rate"} <GstNote />
               <br />Includes truck fuel and basic transport charges
             </p>
           </div>
@@ -438,7 +439,7 @@ export function BookingWizard() {
                 <Row label="Advance payment" value="Not required" />
               </dl>
               <p className="mt-4 text-xs text-neutral-500">
-                No advance payment required. 3-hour minimum service + 1-hour call-out fee. The call-out covers truck
+                <GstNote /> No advance payment required. 3-hour minimum service + 1-hour call-out fee. The call-out covers truck
                 fuel and basic transport charges. Additional service time is billed in 30-minute increments at your
                 selected package rate. Your final price is calculated after your move is completed.
               </p>

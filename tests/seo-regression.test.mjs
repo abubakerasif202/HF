@@ -9,7 +9,7 @@ before(async () => { runtime = await startServer(); browser = await chromium.lau
 after(async () => { await browser?.close(); runtime?.server.kill(); });
 
 test("unrecognised extra path segments cannot duplicate ranking pages", async () => {
-  for (const path of ["/services/residential-removals/duplicate", "/pricing/duplicate", "/interstate/adelaide-sydney/duplicate", "/guides/how-removalist-pricing-works/duplicate"]) {
+  for (const path of ["/services/residential-removals/duplicate", "/pricing/duplicate", "/interstate/adelaide-melbourne/duplicate", "/guides/how-removalist-pricing-works/duplicate"]) {
     const response = await fetch(`${runtime.base}${path}`, { redirect: "manual" });
     assert.equal(response.status, 404, path);
   }
@@ -59,7 +59,7 @@ test("quote phone pattern compiles in native Unicode mode and validates realisti
 test("FAQ structured data uses questions and answers present in rendered content", async () => {
   const page = await browser.newPage();
   try {
-    for (const path of ["/", "/pricing", "/services/interstate-removals", "/services/packing-unpacking", "/areas/unley-park", "/interstate/adelaide-sydney", ...["adelaide-moving-checklist", "how-removalist-pricing-works", "estimate-moving-volume", "preparing-interstate-move", "apartment-moving-preparation", "office-relocation-checklist", "packing-before-moving-day", "preparing-large-furniture"].map(slug => `/guides/${slug}`)]) {
+    for (const path of ["/", "/pricing", "/services/interstate-removals", "/services/packing-unpacking", "/areas/unley-park", "/interstate/adelaide-melbourne", ...["adelaide-moving-checklist", "how-removalist-pricing-works", "estimate-moving-volume", "preparing-interstate-move", "apartment-moving-preparation", "office-relocation-checklist", "packing-before-moving-day", "preparing-large-furniture"].map(slug => `/guides/${slug}`)]) {
       await page.goto(`${runtime.base}${path}`);
       const { visible, faqs } = await page.evaluate(() => {
         const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e => {
@@ -102,14 +102,14 @@ test("service schema describes the visible service and its actual geographical s
       assert.equal(schema.serviceType, schema.name);
       assert.equal(schema.url, `${origin}/services/${slug}`);
       assert.equal(schema.provider["@id"], `${origin}/#business`);
-      assert.equal(schema.areaServed.name, ["interstate-removals", "backloading"].includes(slug) ? "Adelaide and interstate Australia" : "Adelaide metropolitan area");
+      assert.equal(schema.areaServed.name, ["interstate-removals", "backloading"].includes(slug) ? "Adelaide and Melbourne" : "Adelaide metropolitan area");
     }
   } finally { await page.close(); }
 });
 
 test("interstate route pages link to the hub and every sibling route", async () => {
   const page = await browser.newPage();
-  const routes = ["adelaide-melbourne", "adelaide-sydney", "adelaide-queensland", "adelaide-perth"];
+  const routes = ["adelaide-melbourne"];
   try {
     for (const slug of routes) {
       await page.goto(`${runtime.base}/interstate/${slug}`);

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { crewUpgradeImage, crewUpgradePricing, findMovingPackage, truckPricing, type MovingPackageId } from "../../lib/site-data";
+import { GstNote } from "./GstNote";
 
 /**
  * Accessible truck picker for the quote form and booking wizard: a real radio group
@@ -63,7 +64,7 @@ export function TruckPicker({
                   <span className="truck-pick-amount">{row.halfHour}</span>
                   <span className="truck-pick-unit">/ 30 min</span>
                 </span>
-                <span className="truck-pick-hourly">{row.hourly}/hr</span>
+                <span className="truck-pick-hourly">{row.hourly}/hr <GstNote /></span>
                 {unavailable && <span className="truck-pick-unavailable">Unavailable online</span>}
               </span>
               <span className="truck-pick-check" aria-hidden="true" />

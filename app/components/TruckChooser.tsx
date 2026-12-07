@@ -5,6 +5,7 @@ import { crewUpgradePricing, findMovingPackage, truckPricing, type MovingPackage
 import { setSelectedTruck, useSelectedTruck } from "../../lib/truck-selection";
 import { trackBookNowClick } from "./SiteClient";
 import Image from "next/image";
+import { GstNote } from "./GstNote";
 
 /**
  * Price block shared by every truck surface. The 30-minute rate is the headline
@@ -16,6 +17,7 @@ function PriceBlock({ halfHour, hourly, size = "lg" }: { halfHour: string; hourl
       <p className="truck-price-main">
         <span className="truck-price-amount">{halfHour}</span>
         <span className="truck-price-unit">/ 30 min</span>
+        <GstNote />
       </p>
       <p className="truck-price-hourly">{hourly} / hr</p>
     </div>
@@ -99,7 +101,7 @@ export function CrewUpgradeNote() {
   const selected = useSelectedTruck();
   return (
     <p className="truck-upgrade">
-      Need an extra pair of hands? <strong>{upgrade.name}</strong> is {upgrade.halfHour} / 30 min ({upgrade.hourly} per hour); we confirm the truck to suit your load.{" "}
+      Need an extra pair of hands? <strong>{upgrade.name}</strong> is {upgrade.halfHour} / 30 min ({upgrade.hourly} per hour) <GstNote />; we confirm the truck to suit your load.{" "}
       <button
         type="button"
         className="truck-upgrade-link"
