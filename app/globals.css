@@ -4033,10 +4033,10 @@ p {
   border-bottom: 1px solid var(--border-gold);
 }
 @media (max-width: 480px) {
-  .commercial-pricing table { font-size: 0.78rem; }
-  .commercial-pricing th,
-  .commercial-pricing td { padding: 0.55rem 0.2rem; }
-  .commercial-pricing th { overflow-wrap: anywhere; }
+  .minimum-charges table { font-size: 0.78rem; }
+  .minimum-charges th,
+  .minimum-charges td { padding: 0.55rem 0.2rem; }
+  .minimum-charges th { overflow-wrap: anywhere; }
 }
 .editorial-sections .minimum-charges { grid-column: 1 / -1; }
 .minimum-charges td { white-space: nowrap; }
