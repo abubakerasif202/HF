@@ -9,17 +9,14 @@ Suburb and region pages already have local copy from earlier rounds. No bulk rew
 3. `/areas/unley` is crawled but not indexed. Request indexing once after it next changes.
 4. Do not claim an office in any suburb.
 
-## Interstate availability: owner decision required
+## Interstate availability (owner instruction, 2026-12-08)
 
-The latest known instruction limits interstate work to SA-VIC. The site configuration advertises Melbourne, Sydney, Queensland and Perth with per-m³ rates, including a snippet updated on 2026-11-28. Nothing was changed or redirected.
+Sydney, Queensland and Perth were removed. Only Adelaide to Melbourne is advertised.
 
-| URL | Recommendation |
+| URL | Now |
 |---|---|
-| `/interstate/adelaide-melbourne` | Retain |
-| `/interstate/adelaide-sydney` | Confirm availability. If discontinued, 301 to `/services/interstate-removals` |
-| `/interstate/adelaide-perth` | Same. This page earns clicks, so confirm first |
-| `/interstate/adelaide-queensland` | Same |
-| `/services/interstate-removals`, `/interstate` | Keep; limit copy to confirmed routes |
-| `/services/backloading` | Keep; limit copy to confirmed routes |
+| `/interstate/adelaide-melbourne` | Kept |
+| `/interstate/adelaide-sydney`, `-queensland`, `-perth` | Permanent redirect to `/services/interstate-removals` |
+| `/interstate/adelaide-brisbane`, `-western-sydney` | Retargeted to `/services/interstate-removals` |
 
-A restriction also touches the homepage service card, the pricing page route table, the shared FAQ answer, the interstate guides and the structured data. Change them together.
+Expect those pages to leave Google and their impressions and clicks to fall. That is intended, not a ranking loss. Remove the same routes from the Google Business Profile and any ads.

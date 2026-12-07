@@ -12,6 +12,9 @@ Branch `seo/organic-lead-growth-2026-12` from `origin/main` 7fd40ee. Delivery: s
 - S6: The twelve `docs/seo/HF_*.md` deliverables. "Keep private commercial information and raw reports outside public Git." The repository is public, so traffic figures stay in the private report folder.
 - S7: "Do not remove or redirect established interstate pages without separate owner approval."
 
+- S8: "remove syd qld perth". Separate owner approval for S7: redirect those routes, keep Melbourne.
+- S9: "also near prices write very small without gst".
+
 ## Tasks
 
 - T1 (S1) pricing minimum-charge examples. Inline. Done: 671316f, 8be6dc9, 6fb9835.
@@ -20,6 +23,8 @@ Branch `seo/organic-lead-growth-2026-12` from `origin/main` 7fd40ee. Delivery: s
 - T4 (S5) private weekly report script. Inline. Done: c7031f9.
 - T5 (S6, S7) docs. Inline. Done: docs commit.
 
+- T6 (S8, S9) remove retired routes and add the GST note. Inline.
+
 ## Log
 
 - L1 (2026-12-08): pasted brief "HF Removals Adelaide — Advanced SEO, Ranking Recovery and Organic Lead Growth".
@@ -27,3 +32,4 @@ Branch `seo/organic-lead-growth-2026-12` from `origin/main` 7fd40ee. Delivery: s
 - Decision: service and area body copy unchanged. It was already differentiated in earlier rounds, and the office title is an open experiment since 2026-11-29.
 - Evidence: RED then GREEN for pricing and event tests; browser suite caught a 320px overflow, screenshots caught two more layout defects, all fixed. Hero-reveal LCP hypothesis rejected by local A/B.
 - Delivery: PR #38 (single PR), CI verify and Vercel passed. Review assessment: medium, not due (under budget). Not merged. Merge condition: confirm live weekend and holiday multipliers are 1.0. Fix commits after the first slice: 9e11c5c and two docs commits.
+- L2 (2026-12-08): "remove syd qld perth also near prices write very small without gst". RED observed for both new tests before the change. Meta descriptions and booking emails carry no GST note.
