@@ -36,3 +36,7 @@ Observed in the mobile runs: render delay is almost all of LCP, main-thread work
 Tested and rejected: removing the scroll reveal from the inner-page hero did not change lab LCP (local A/B, 5 runs each, `/pricing`: 6.07 s against 6.15 s). No performance change was made.
 
 Next experiments, one at a time: load `gtag.js` later; trim client JavaScript on content pages.
+
+## Preview deployments
+
+The pull request preview answers `/pricing` and `/robots.txt` with a 302 to Vercel sign-in and `X-Robots-Tag: noindex`, so it is not indexable.

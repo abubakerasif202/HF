@@ -26,3 +26,4 @@ Branch `seo/organic-lead-growth-2026-12` from `origin/main` 7fd40ee. Delivery: s
 - Decision: homepage metadata unchanged. The head-term position loss is desktop-only and starts a week after the last homepage title deploy.
 - Decision: service and area body copy unchanged. It was already differentiated in earlier rounds, and the office title is an open experiment since 2026-11-29.
 - Evidence: RED then GREEN for pricing and event tests; browser suite caught a 320px overflow, screenshots caught two more layout defects, all fixed. Hero-reveal LCP hypothesis rejected by local A/B.
+- Delivery: PR #38 (single PR), CI verify and Vercel passed. Review assessment: medium, not due (under budget). Not merged. Merge condition: confirm live weekend and holiday multipliers are 1.0. Fix commits after the first slice: 9e11c5c and two docs commits.
