@@ -330,7 +330,7 @@ function CommercialPricing() {
 
 function MinimumChargeExamples() {
   return (
-    <article className="commercial-pricing">
+    <article className="commercial-pricing minimum-charges">
       <h2>What a minimum local move costs</h2>
       <p>The 3-hour minimum service plus the separate 1-hour call-out, at each published rate.</p>
       <table>
