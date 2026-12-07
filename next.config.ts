@@ -53,10 +53,14 @@ const nextConfig: NextConfig = {
       { source: "/blog", destination: "/guides" },
       { source: "/blog/", destination: "/guides" },
       // Retired interstate/area URLs Google still reports as 404 (Page indexing, Sep 2026).
-      { source: "/interstate/adelaide-brisbane", destination: "/interstate/adelaide-queensland" },
+      { source: "/interstate/adelaide-brisbane", destination: "/services/interstate-removals" },
       { source: "/interstate/adelaide-canberra", destination: "/services/interstate-removals" },
-      { source: "/interstate/adelaide-western-sydney", destination: "/interstate/adelaide-sydney" },
+      { source: "/interstate/adelaide-western-sydney", destination: "/services/interstate-removals" },
       { source: "/interstate/adelaide-smithfield", destination: "/areas/smithfield" },
+      // Routes the business no longer offers (owner instruction, 2026-12-08).
+      { source: "/interstate/adelaide-sydney", destination: "/services/interstate-removals" },
+      { source: "/interstate/adelaide-queensland", destination: "/services/interstate-removals" },
+      { source: "/interstate/adelaide-perth", destination: "/services/interstate-removals" },
     ];
 
     return [

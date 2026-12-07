@@ -346,16 +346,13 @@ export const truckRateSummary = truckPricing.map((row) => `${row.name} (${row.ca
 
 export const interstatePricing = [
   { slug: "adelaide-melbourne", label: "Adelaide ↔ Melbourne", price: "$119.43", unit: "per m³" },
-  { slug: "adelaide-sydney", label: "Adelaide ↔ Sydney", price: "$130.19", unit: "per m³" },
-  { slug: "adelaide-queensland", label: "Adelaide ↔ Queensland", price: "$164.04", unit: "per m³" },
-  { slug: "adelaide-perth", label: "Adelaide ↔ Perth", price: "$186.06", unit: "per m³" },
 ] as const;
 
 export const standardMoveFaqs: Faq[] = [
   {
     question: "How much do removalists cost in Adelaide?",
     answer:
-      `Choose the truck that suits your move, each with a 2-man crew: ${truckRateSummary} (${truckPricing.map((row) => `${row.hourly}/hr`).join(", ")} hourly equivalent). A 3-hour minimum service and a separate 1-hour call-out fee apply — the call-out covers truck fuel and basic transport charges, not extra labour time. Additional service time beyond the 3-hour minimum is billed in 30-minute increments, and your final price is calculated when the job is completed.`,
+      `Choose the truck that suits your move, each with a 2-man crew: ${truckRateSummary} (${truckPricing.map((row) => `${row.hourly}/hr`).join(", ")} hourly equivalent, excl. GST). A 3-hour minimum service and a separate 1-hour call-out fee apply — the call-out covers truck fuel and basic transport charges, not extra labour time. Additional service time beyond the 3-hour minimum is billed in 30-minute increments, and your final price is calculated when the job is completed.`,
   },
   {
     question: "Do I need to pay anything upfront to book online?",
@@ -375,7 +372,7 @@ export const standardMoveFaqs: Faq[] = [
   {
     question: "How do interstate removal rates work?",
     answer:
-      "Interstate moves from Adelaide are charged transparently on a per-cubic-metre (m³) reference rate (e.g. Melbourne from $119.43/m³, Sydney from $130.19/m³, Queensland from $164.04/m³, Perth from $186.06/m³). We review your itemised inventory to calculate exact volume.",
+      "Interstate moves from Adelaide are charged transparently on a per-cubic-metre (m³) reference rate (Adelaide to Melbourne from $119.43/m³ excl. GST). We review your itemised inventory to calculate exact volume.",
   },
   {
     question: "Can you move high-rise apartments with lift bookings?",
@@ -483,22 +480,22 @@ export const services: ContentPage[] = [
     kind: "service",
     eyebrow: "Interstate removals",
     title: "Plan your Adelaide interstate relocation",
-    description: "Interstate removalists in Adelaide for moves to and from Melbourne, Sydney, Queensland and Perth, with per-m³ reference rates. Request a free quote.",
+    description: "Interstate removalists in Adelaide for moves to and from Melbourne, with a per-m³ reference rate. Request a free quote.",
     intro:
-      "HF provides interstate removals between Adelaide and Melbourne, Sydney, Queensland and Perth, quoted from per-cubic-metre reference rates rather than local hourly units. A useful quote starts with an inventory and volume estimate, access at both ends and the destination suburb and postcode.",
-    highlights: ["Adelaide interstate routes", "Per-m³ reference pricing", "Inventory and volume planning", "Packing and protection"],
+      "HF provides interstate removals between Adelaide and Melbourne, quoted from a per-cubic-metre reference rate rather than local hourly units. A useful quote starts with an inventory and volume estimate, access at both ends and the destination suburb and postcode.",
+    highlights: ["Adelaide to Melbourne route", "Per-m³ reference pricing", "Inventory and volume planning", "Packing and protection"],
     sections: [
       { title: "Plan the complete interstate relocation", body: "Start with the pickup suburb, destination city, suburb and postcode, preferred dates and property types at both ends. This service suits a household or furniture move crossing state boundaries; the destination route and cubic volume need assessment rather than relying on the local hourly rate." },
       { title: "Estimate volume from the inventory", body: "List furniture, appliances, cartons, plants, garage items and unusually large pieces. Dimensions for bulky items give a more useful cubic-metre estimate than a bedroom count." },
-      { title: "Per-m³ reference rates by route", body: "Reference rates per cubic metre are Melbourne $119.43, Sydney $130.19, Queensland $164.04 and Perth $186.06. They are not total move prices: final pricing depends on confirmed volume and the complete scope." },
+      { title: "Per-m³ reference rate", body: "The Adelaide to Melbourne reference rate is $119.43 per cubic metre, excl. GST. It is not a total move price: final pricing depends on confirmed volume and the complete scope." },
       { title: "Access at both ends", body: "Share stairs, lifts, driveways, parking, loading zones, gates and the carry distance from the truck to each doorway at the pickup and the destination." },
       { title: "Packing and protection for distance", body: "Identify fragile, high-care and bulky items early so packing support, and protection such as blankets, shrink wrap and bubble wrap, can be discussed against the inventory for a longer trip." },
-      { title: "Route pages and your quote", body: "The route pages for Melbourne, Sydney, Queensland and Perth set out each reference rate and what to prepare. HF reviews the complete route, inventory and access before confirming what applies to your enquiry. No transit time or departure schedule is published, so confirm timing directly." },
+      { title: "Route page and your quote", body: "The Melbourne route page sets out the reference rate and what to prepare. HF reviews the complete route, inventory and access before confirming what applies to your enquiry. No transit time or departure schedule is published, so confirm timing directly." },
       { title: "Prepare for pickup and destination handover", body: "Keep your travel documents, medication, keys and personal essentials with you. Name a contact for each property, label cartons for their destination rooms and identify any fixed lift or access window. Confirm pickup and delivery arrangements with HF before making travel or building bookings that depend on the move." },
     ],
     faqs: [
       { question: "How is an Adelaide interstate move quoted?", answer: "HF reviews the route, itemised inventory, cubic-volume estimate, packing requirements and access at both addresses. Published route figures are reference rates per cubic metre, not a fixed total for your move." },
-      { question: "Which interstate route information should I provide?", answer: "Include the pickup and destination city, suburb and postcode, your preferred moving date and any timing constraints. For a Queensland enquiry, the actual destination is needed rather than the state name alone." },
+      { question: "Which interstate route information should I provide?", answer: "Include the pickup and destination city, suburb and postcode, your preferred moving date and any timing constraints." },
       { question: "Is an interstate delivery time guaranteed?", answer: "No fixed transit time or departure schedule is published here. Confirm pickup and delivery arrangements for your individual enquiry directly with HF before making dependent travel or access bookings." },
       { question: "Can I ask about backloading for my interstate move?", answer: "Yes. Backloading suitability depends on whether available capacity aligns with your destination, inventory and timing. It must be assessed for the individual enquiry." },
       { question: "Can packing and furniture dismantling be part of an interstate enquiry?", answer: "Yes. HF offers full or partial packing and unpacking, plus disassembly and reassembly of beds, desks and large furniture. List the items and work needed at each address so the materials and service scope can be confirmed with your interstate quote." },
@@ -631,27 +628,12 @@ export const areas: ContentPage[] = [
 
 const routeDetails = [
   ["adelaide-melbourne", "Melbourne", "$119.43", "Prepare an itemised inventory and confirm access at both addresses before the volume is assessed."],
-  ["adelaide-sydney", "Sydney", "$130.19", "Include destination access windows, lift or loading details and an accurate volume estimate."],
-  ["adelaide-queensland", "Queensland", "$164.04", "Queensland is a broad destination; include the city, suburb and postcode in your enquiry."],
-  ["adelaide-perth", "Perth", "$186.06", "Identify bulky items and prepare belongings for a longer-distance move before final scoping."],
 ] as const;
 
 const routePlanning: Record<string, { title: string; body: string }[]> = {
   "adelaide-melbourne": [
     { title: "Coordinate the Adelaide pickup and Melbourne handover", body: "Keep the two address records separate: pickup inventory and loading access in Adelaide, then the Melbourne destination contact, parking position and room placement plan. If either property has a lift or loading booking, share the allowed window before confirming arrangements." },
     { title: "Prepare room labels for the Melbourne property", body: "Label cartons and furniture for the rooms at the destination rather than only their original rooms. Identify items needed first after arrival and keep keys, documents and personal essentials outside the moving inventory." },
-  ],
-  "adelaide-sydney": [
-    { title: "Describe the Sydney destination building", body: "Include the destination suburb, postcode, property type and entry details. For an apartment or workplace, check lift dimensions, loading access, building contacts and booking requirements; for a house, describe gates, stairs and the carry from parking to the doorway." },
-    { title: "Match large furniture to the delivery access", body: "Compare bulky furniture dimensions with the narrowest doorway, corridor or lift opening at the Sydney property. Flag uncertain fits and dismantling questions before loading in Adelaide, and provide a destination placement plan." },
-  ],
-  "adelaide-queensland": [
-    { title: "Specify where in Queensland the move ends", body: "Queensland is a state rather than one delivery point. Provide the actual city, suburb, postcode and destination access notes so HF can assess the route and scope against the published reference rate." },
-    { title: "Plan contact and access at the Queensland property", body: "Name the person who can receive the belongings and describe parking, lifts, stairs, gates and room placement. Share any date constraints for assessment rather than assuming one timetable applies to every Queensland destination." },
-  ],
-  "adelaide-perth": [
-    { title: "Prepare the complete Adelaide to Perth inventory", body: "Include garage and outdoor contents, appliances, carton counts and bulky furniture alongside the main rooms. Note fragile items and packing support needed before loading so the volume estimate represents the full interstate move." },
-    { title: "Separate personal travel from the Perth delivery plan", body: "Keep documents, medication, keys and first-arrival essentials with you. Provide a Perth destination contact and access details, and confirm individual pickup and delivery arrangements before relying on them for travel or building bookings." },
   ],
 };
 
@@ -711,7 +693,7 @@ const guideBodies: Record<string, string[]> = {
     "Send the organised inventory to HF so the published per-m³ route rate can be considered against the actual move scope.",
   ],
   "preparing-interstate-move": [
-    "Provide the destination city, suburb and postcode. Broad labels such as Queensland are not enough to scope an individual move.",
+    "Provide the destination city, suburb and postcode. A state or city name alone is not enough to scope an individual move.",
     "Build an itemised inventory and volume estimate, including cartons and bulky pieces, before treating any per-m³ figure as useful.",
     "Identify fragile and high-care items and discuss suitable wrapping for the longer-distance move rather than packing them as ordinary cartons.",
     "Keep travel documents, medication, keys, chargers and essential personal items outside the removal inventory and accessible to you.",
