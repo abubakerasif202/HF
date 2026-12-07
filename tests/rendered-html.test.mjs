@@ -661,3 +661,15 @@ test("local service search descriptions and pricing links disclose minimum charg
     }
   }
 });
+
+test("pricing page shows minimum-charge examples from published terms and links to office removals", async () => {
+  const html = (await (await render("/pricing")).text()).replace(/<!-- -->/g, "");
+  assert.match(html, /<h2>What a minimum local move costs<\/h2>/);
+  const row = (name, service, callout, total) =>
+    new RegExp(`<th scope="row">${name}</th><td>\\$${service}</td><td>\\$${callout}</td><td><strong>\\$${total}</strong></td>`);
+  assert.match(html, row("Small Truck \\(8 Ton\\)", 414, 138, 552));
+  assert.match(html, row("MR Truck \\(12 Ton\\)", 444, 148, 592));
+  assert.match(html, row("HR Truck \\(16 Ton\\)", 474, 158, 632));
+  assert.match(html, row("3 Movers \\+ Truck", 594, 198, 792));
+  assert.match(html, /href="\/services\/office-commercial-removals">office removals in Adelaide<\/a>/);
+});

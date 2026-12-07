@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { areas, business, ContentPage, hfImages, entryLocalRate, googleReviews, guides, interstatePricing, interstateRoutes, localPricing, services, standardMoveFaqs, truckPricing } from "../../lib/site-data";
+import { areas, billingIncrementMinutes, business, calloutMinutes, ContentPage, formatAud, hfImages, entryLocalRate, googleReviews, guides, interstatePricing, interstateRoutes, localPricing, minimumServiceMinutes, services, standardMoveFaqs, truckPricing } from "../../lib/site-data";
+import { ContactTracking } from "./ContactTracking";
 import { hfServiceAreaRecords } from "../../lib/hf-service-areas";
 import { ABDeveloperCredit } from "./ABDeveloperCredit";
 import { contentTrail, homeCrumb, sectionCrumbs, staticCrumbLabels, type Crumb } from "../../lib/breadcrumbs";
@@ -323,6 +324,27 @@ function CommercialPricing() {
       </table>
       <CommercialMoveTerms />
       <p><a href="/terms#commercial-terms">Website terms</a> · <a href="/#quote">Request a commercial quote</a></p>
+    </article>
+  );
+}
+
+function MinimumChargeExamples() {
+  return (
+    <article className="commercial-pricing">
+      <h2>What a minimum local move costs</h2>
+      <p>The 3-hour minimum service plus the separate 1-hour call-out, at each published rate.</p>
+      <table>
+        <thead><tr><th scope="col">Package</th><th scope="col">3-hour minimum</th><th scope="col">Call-out</th><th scope="col">Minimum charge</th></tr></thead>
+        <tbody>{localPricing.map((item) => (
+          <tr key={item.id}>
+            <th scope="row">{item.capacity ? `${item.name} (${item.capacity})` : item.name}</th>
+            <td>{formatAud(item.ratePer30MinCents * (minimumServiceMinutes / billingIncrementMinutes))}</td>
+            <td>{item.callout}</td>
+            <td><strong>{formatAud(item.ratePer30MinCents * ((minimumServiceMinutes + calloutMinutes) / billingIncrementMinutes))}</strong></td>
+          </tr>
+        ))}</tbody>
+      </table>
+      <p>Longer moves are billed in 30-minute increments. Any additional service is confirmed in your quote.</p>
     </article>
   );
 }
@@ -811,6 +833,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <Footer />
       <SideQuoteTab />
       <MobileStickyCta />
+      <ContactTracking />
     </>
   );
 }
@@ -1422,7 +1445,9 @@ export function StaticPage({ type }: { type: "about" | "contact" | "pricing" | "
           <div className="container">
             <div className="editorial-sections">
               <CommercialPricing />
+              <p>Moving a workplace? See how we plan <a href="/services/office-commercial-removals">office removals in Adelaide</a>.</p>
               <article><h2>How your local removalist cost is calculated</h2><p>Choose the truck that suits your move. A 3-hour minimum service and a separate 1-hour call-out fee apply at the selected package rate. The call-out covers truck fuel and basic transport charges; it is not an extra hour of moving labour. Additional service time is billed in 30-minute increments. The final price is calculated after the move is completed.</p></article>
+              <MinimumChargeExamples />
               <article><h2>What affects the time needed for your move?</h2><p>Prepare a room-by-room inventory, including garage and outdoor items. Tell HF about stairs, lift bookings, parking, the distance between the truck and each door, and furniture that needs special access planning. Loading, travel between addresses and unloading all need to be considered when discussing your move scope.</p></article>
               <article><h2>Compare the crew and packing requirements</h2><p>Choose from the 16 ton HR, 12 ton MR or 8 ton Small truck, each with a 2-man crew, with a third mover available on request. Share your property size and inventory so the truck can be matched to the load rather than chosen on price alone. Tell HF which items are already packed and whether you need <a href="/services/packing-unpacking">packing and unpacking support</a>, so the scope can be confirmed.</p></article>
               <article><h2>Interstate reference rates need a route and volume</h2><p>Interstate rates use cubic metres rather than the local hourly model. Provide both addresses, an item list, bulky-item dimensions, access notes and your preferred dates. Review <a href="/services/interstate-removals">interstate removal planning</a> and the route pages above; reference rates are not a fixed quote or a confirmed delivery schedule.</p></article>
