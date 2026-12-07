@@ -15,11 +15,15 @@ Branch `seo/organic-lead-growth-2026-12` from `7fd40ee`. Not merged, not deploye
 
 Homepage metadata; service and area copy; every URL, redirect, canonical and sitemap entry; prices; quote submission, Web3Forms, CRM capture and booking code; review count.
 
+## Before merge
+
+Confirm in the admin pricing screen that the live weekend and public-holiday multipliers are both 1.0. Admins can edit them, and the live values were not checked. If either differs, the pricing page and the new minimum-charge examples must say so first.
+
 ## Owner decisions
 
 1. Interstate routes: is service limited to SA-VIC? See `HF_LOCAL_SEO_PLAN.md`.
 2. Are the published local rates final totals including any GST? Consumer prices are shown without a GST statement.
-3. Weekend and public-holiday multipliers exist in the booking system (default 1.0). The live values were not checked. If either is not 1.0, the pricing page, including the new examples, needs to say so.
+3. Whether weekend or public-holiday surcharges apply at all (see "Before merge").
 4. Google Business Profile edits and posts.
 5. Approved commercial job examples or photos for the office page.
 

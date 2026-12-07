@@ -17,6 +17,7 @@ The new events send only the page path. They are mounted on public site pages an
 1. Check both events in GA4 DebugView.
 2. Mark `quote_form_submitted` and `booking_confirmed` as key events if they are not already. A phone click is intent, not an enquiry.
 3. Report enquiries by organic landing page.
+4. If GA4 enhanced measurement "Form interactions" is on, GA4 also sends its own `form_start` and `form_submit`. `form_submit` fires before the provider accepts the enquiry, so never mark it as a key event.
 
 ## Open
 
