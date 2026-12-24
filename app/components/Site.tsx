@@ -1,3 +1,4 @@
+import Christmas from "../christmas/Christmas";
 import Image from "next/image";
 import { areas, business, ContentPage, hfImages, entryLocalRate, googleReviews, guides, interstatePricing, interstateRoutes, localPricing, services, standardMoveFaqs, truckPricing } from "../../lib/site-data";
 import { ContactTracking } from "./ContactTracking";
@@ -822,6 +823,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
 export function HomePage() {
   return (
     <SiteFrame>
+      <Christmas />
       <section className="hero">
         <picture>
           <source
