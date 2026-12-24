@@ -1,3 +1,4 @@
+import Christmas from "../christmas/Christmas";
 import Image from "next/image";
 import { areas, business, ContentPage, hfImages, entryLocalRate, googleReviews, guides, interstatePricing, interstateRoutes, localPricing, services, standardMoveFaqs, truckPricing } from "../../lib/site-data";
 import { ContactTracking } from "./ContactTracking";
@@ -841,6 +842,7 @@ export function HomePage() {
           />
         </picture>
         <div className="hero-overlay" />
+        <Christmas />
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="hero-eyebrow">A truck for every move</p>
