@@ -3,6 +3,7 @@ export const season = {
   timezone: "Australia/Adelaide",
   start: [11, 25],
   end: [1, 5],
+  reducedMotion: false,
   snow: true,
   flight: true,
   truck: true,

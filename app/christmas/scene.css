@@ -1,6 +1,7 @@
 #hf-season {
-  --height: 184px;
-  background: #062628;
+  --height: 211px;
+  position: relative;
+  width: 100%;
   color: #fff9e9;
 }
 #hf-season[data-size="full"] {
@@ -10,15 +11,8 @@
   min-height: 32px;
 }
 .x-scene {
-  background:
-    radial-gradient(
-      ellipse at 74% 115%,
-      #c58052 0,
-      #236263 27%,
-      transparent 58%
-    ),
-    linear-gradient(115deg, #092f25, #092f3b 65%, #061e29);
-  border-bottom: 1px solid #bc9c5c;
+  background: radial-gradient(ellipse at 74% 60%, #32646480, transparent 55%),
+    linear-gradient(#061e29ed, #123d2b66 75%, transparent);
   isolation: isolate;
 }
 .x-wrap {
@@ -118,7 +112,6 @@
 .x-city,
 .x-moon,
 .x-snow,
-.x-flight,
 .x-burst {
   position: absolute;
   pointer-events: none;
@@ -192,113 +185,6 @@
   background: #ffdc7d;
   box-shadow: 0 0 6px #ffdc7d;
 }
-.x-stage .x-truck,
-.x-stage .x-guest {
-  position: absolute;
-  bottom: 4%;
-  right: 12%;
-  width: min(26%, 148px);
-  aspect-ratio: 1.2;
-  background-image: url(/christmas/truck.webp);
-  animation: x-drive 11s both;
-}
-.x-stage .x-guest {
-  right: 1%;
-  width: min(12%, 76px);
-  aspect-ratio: 0.81;
-  animation: x-hop 5s infinite;
-  transform-origin: bottom;
-}
-.x-stage .x-roo {
-  background-image: url(/christmas/roo.webp);
-}
-.x-stage .x-koala {
-  background-image: url(/christmas/koala.webp);
-  animation: x-breathe 3s alternate infinite;
-}
-.x-stage .x-bird {
-  background-image: url(/christmas/bird.webp);
-  animation: x-hop 2s infinite;
-}
-.x-flight {
-  left: 8%;
-  top: 8%;
-  width: min(53%, 375px);
-  animation: x-fly 11s both;
-}
-.x-team {
-  display: flex;
-  position: relative;
-  align-items: center;
-}
-.x-team:before {
-  content: "";
-  position: absolute;
-  width: 81%;
-  height: 13%;
-  border-bottom: 2px solid #f2bf66;
-  border-radius: 50%;
-  left: 10%;
-  top: 48%;
-}
-.x-team:after {
-  content: "";
-  position: absolute;
-  top: 75%;
-  right: 96%;
-  height: 2px;
-  width: 32%;
-  background: linear-gradient(90deg, transparent, #ffd675);
-  box-shadow: 0 0 8px #ffc664;
-}
-.x-team button {
-  pointer-events: auto;
-  position: relative;
-  aspect-ratio: 1;
-}
-.x-team .x-santa {
-  background-image: url(/christmas/santa.webp);
-  width: 28%;
-  animation: x-catch 11s both;
-}
-.x-team .x-box {
-  position: absolute;
-  left: 1%;
-  top: 32%;
-  width: 10%;
-  background-image: url(/christmas/box.webp);
-  animation: x-tumble 11s both;
-}
-.x-team .x-deer {
-  background-image: url(/christmas/deer.webp);
-  width: 18%;
-  animation: x-run 0.75s ease-in-out alternate infinite;
-}
-.x-deer:last-child:after {
-  content: "";
-  position: absolute;
-  right: 1%;
-  top: 28%;
-  width: 10%;
-  aspect-ratio: 1;
-  background: #f33;
-  border-radius: 50%;
-  box-shadow: 0 0 9px 3px #ff584e;
-}
-.x-team button:hover,
-.x-stage .x-guest:hover,
-.x-stage .x-truck:hover {
-  filter: drop-shadow(0 0 5px #ffe785);
-}
-.x-flight.x-reverse {
-  animation-name: x-back;
-}
-.x-reverse .x-team {
-  transform: scaleX(-1);
-}
-.x-flight:focus-within {
-  animation: none;
-}
 .x-speech:not(:empty) {
   position: absolute;
   left: 5%;
@@ -325,7 +211,7 @@
   width: 4px;
   height: 7px;
   background: #ffdb7a;
-  animation: x-pop 0.9s both;
+  animation: x-scatter 0.9s both;
 }
 .x-burst i:nth-child(even):after {
   background: #ff5466;
@@ -377,13 +263,6 @@
   height: 18px;
   vertical-align: middle;
 }
-.x-present {
-  margin: auto;
-  width: 90px;
-  height: 94px;
-  background: center/contain no-repeat url(/christmas/gift.webp);
-  animation: x-land 0.7s both;
-}
 @keyframes x-land {
   from {
     translate: 0 -50px;
@@ -411,136 +290,7 @@
     transform: translate(22px, 190px);
   }
 }
-@keyframes x-hop {
-  0%,
-  12%,
-  24%,
-  100% {
-    transform: none;
-  }
-  6%,
-  18% {
-    transform: translateY(-14%) rotate(-5deg);
-  }
-}
-@keyframes x-breathe {
-  to {
-    transform: rotate(4deg) scale(0.97);
-  }
-}
-@keyframes x-run {
-  from {
-    transform: rotate(-6deg) translateY(-5%);
-  }
-  to {
-    transform: rotate(6deg) translateY(6%);
-  }
-}
-@keyframes x-drive {
-  0% {
-    transform: translateX(-240%);
-  }
-  25% {
-    transform: translateX(4%);
-  }
-  29%,
-  78% {
-    transform: none;
-  }
-  89% {
-    transform: translateX(210%);
-    opacity: 1;
-  }
-  89.1% {
-    opacity: 0;
-  }
-  90% {
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes x-fly {
-  0% {
-    transform: translate(-65%, 38%) rotate(-9deg);
-  }
-  30% {
-    transform: translate(0, 4%);
-  }
-  48% {
-    transform: translate(11%, 12%) rotate(4deg);
-  }
-  60% {
-    transform: translate(19%, -9%) rotate(-6deg);
-  }
-  80% {
-    transform: translate(230%, -65%);
-    opacity: 1;
-  }
-  80.1% {
-    opacity: 0;
-  }
-  81% {
-    transform: translate(-140%, 25%);
-    opacity: 0;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes x-back {
-  0% {
-    transform: translate(230%, -20%);
-  }
-  38% {
-    transform: translate(21%, 3%);
-  }
-  65% {
-    transform: translate(-140%, 8%);
-    opacity: 1;
-  }
-  66% {
-    opacity: 0;
-  }
-  70% {
-    transform: translate(210%, -10%);
-    opacity: 0;
-  }
-  75% {
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes x-catch {
-  35%,
-  54% {
-    transform: none;
-  }
-  44% {
-    transform: rotate(-17deg) translate(-9%, 6%);
-  }
-}
-@keyframes x-tumble {
-  33%,
-  54% {
-    transform: none;
-  }
-  43% {
-    transform: translate(-130%, 150%) rotate(-48deg);
-  }
-  47% {
-    transform: translate(-86%, 57%) rotate(15deg);
-  }
-}
-@keyframes x-pop {
+@keyframes x-scatter {
   from {
     translate: 0 0;
   }
@@ -549,105 +299,14 @@
     opacity: 0;
   }
 }
-@media (max-width: 980px) {
-  .x-title p {
-    max-width: 280px;
-  }
-  .x-flight {
-    top: 14%;
-  }
-  .x-stage .x-truck {
-    width: 30%;
-  }
-}
-@media (max-width: 720px) {
-  #hf-season {
-    --height: 194px;
-  }
-  .x-wrap {
-    width: 100%;
-    flex-direction: column;
-    padding-top: 11px;
-  }
-  .x-title {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: space-between;
-    width: calc(100% - 32px);
-    gap: 5px;
-  }
-  .x-title p {
-    font-size: clamp(18px, 5vw, 24px);
-    margin: 0;
-    max-width: 46%;
-  }
-  .x-title em {
-    display: block;
-  }
-  .x-tools {
-    gap: 8px;
-  }
-  .x-tools button {
-    font-size: 11px;
-  }
-  .x-tools .x-gift {
-    padding: 0 8px 0 30px;
-    background-size: 21px;
-    background-position: 5px;
-    min-height: 35px;
-  }
-  .x-stage {
-    width: 100%;
-    max-width: 510px;
-  }
-  .x-flight {
-    width: 68%;
-    top: 9%;
-  }
-  .x-stage .x-truck {
-    right: 16%;
-    width: 28%;
-  }
-  .x-stage .x-guest {
-    width: 14%;
-  }
-  .x-moon {
-    width: 39px;
-    right: 13%;
-    top: 12%;
-  }
-  .x-snow i:nth-child(even) {
-    display: none;
-  }
-  .x-speech:not(:empty) {
-    font-size: 11px;
-    max-width: 51%;
-    padding: 5px 8px;
-  }
-  .header-inner .x-hat {
-    width: 37px;
-    height: 32px;
-  }
-}
-@media (max-width: 365px) {
-  .x-title p {
-    font-size: 16px;
-  }
-  .x-tools button {
-    font-size: 10px;
-  }
-  .x-tools {
-    gap: 5px;
-  }
-}
 .x-paused *,
+.x-paused *:before,
 .x-paused *:after {
   animation-play-state: paused !important;
 }
 .x-still *,
+.x-still *:before,
 .x-still *:after,
-.x-still .x-flight,
 body:has(.x-still) .header-inner .x-hat {
   animation: none !important;
 }
@@ -659,114 +318,52 @@ body:has(.x-still) .header-inner .x-hat {
     animation: none;
   }
 }
+#hf-season:not([data-size]) { display: none; }
+.hero:has(#hf-season[data-size]) {
+  flex-direction: column;
+  padding-top: 0;
+  justify-content: flex-start;
+  gap: 24px;
+}
+.hero:has(#hf-season[data-size]) .hero-grid { margin-block: auto; }
+.x-stage { max-width: 920px; }
+.x-speech:not(:empty) {
+  z-index: 8;
+  bottom: 37%;
+  left: 2%;
+  font-size: clamp(11px, 2cqw, 13px);
+  line-height: 1.2;
+  box-shadow: 0 3px 10px #0003;
+}
+.x-line { animation: x-thanks 14s both; }
+.x-stage:has([role=status]:not(:empty)) .x-line { visibility: hidden; }
+@keyframes x-thanks {
+  0%, 71%, 94%, 100% { opacity: 0; translate: 0 6px; }
+  74%, 91% { opacity: 1; translate: 0; }
+}
 @media (max-width: 980px) {
-  .x-flight {
-    top: 2%;
-    width: min(55%, 226px);
-  }
-  .x-stage .x-truck {
-    width: min(29%, 96px);
-  }
-  .x-stage .x-guest {
-    width: min(14%, 58px);
-  }
-  .x-team .x-deer:nth-of-type(3) {
-    display: none;
-  }
-  .x-team .x-deer {
-    width: 22%;
-  }
-  .x-team .x-santa {
-    width: 34%;
-  }
-  .x-team .x-box {
-    width: 13%;
-  }
-  .x-stage .x-lights {
-    top: -22px;
-  }
+  .x-title p { font-size: 26px; }
+  .x-wrap { width: calc(100% - 32px); }
 }
 @media (max-width: 720px) {
-  .x-flight {
-    width: min(55%, 180px);
-    top: 3%;
-  }
-  .x-stage .x-truck {
-    width: min(25%, 91px);
-  }
-  .x-stage .x-guest {
-    width: min(13%, 54px);
-  }
-  .x-title p {
-    font-size: clamp(16px, 4.8vw, 24px);
-  }
-  .x-team .x-deer:nth-of-type(4) {
-    display: none;
-  }
-  .x-team .x-deer {
-    width: 31%;
-  }
-  .x-team .x-santa {
-    width: 38%;
-  }
+  #hf-season { --height: 245px; }
+  .x-wrap { display: block; width: 100%; }
+  .x-title { display: flex; height: 54px; align-items: center; justify-content: space-between; padding-inline: 4%; }
+  .x-title p { margin: 0; font-size: clamp(16px, 5vw, 25px); }
+  .x-tools { gap: 8px; flex-shrink: 0; }
+  .x-tools button { font-size: 11px; min-height: 42px; }
+  .x-tools .x-gift { padding-inline: 34px 10px; background-size: 24px; background-position: 6px center; }
+  .x-stage { height: 190px; }
+  .x-moon { width: 36px; }
+  .x-speech:not(:empty) { padding: 4px 8px; bottom: 41%; }
+  .hero:has(#hf-season[data-size]) { gap: 12px; }
 }
-.x-truck:focus-visible,
-.x-flight:focus-within * {
-  animation: none !important;
-}
-.x-team .x-deer:last-child:hover:after {
-  box-shadow: 0 0 17px 6px #f45;
-}
-.x-team .x-santa:active,
-.x-stage .x-truck:active,
-.x-hat:active {
-  scale: 1.1;
-}
-.x-dialog .x-present:after {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: center/contain no-repeat url(/christmas/koala.webp);
-  animation: x-open 0.65s 0.55s both;
-}
-@keyframes x-open {
-  from {
-    transform: translateY(15%) scale(0.1);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(-12%) scale(0.88);
-    opacity: 1;
-  }
-}
-.x-trail {
-  position: absolute;
-  right: 100%;
-  top: 72%;
-  width: 4px;
-  height: 4px;
-  background: #fff5b5;
-  border-radius: 50%;
-  box-shadow:
-    -15px 7px #fff,
-    -26px -4px gold,
-    -34px 5px #ffdf94,
-    -55px -2px #fff,
-    -78px 10px gold;
-  animation: x-light 0.5s alternate infinite;
-}
-.x-still .x-trail {
-  display: none;
-}
-.x-stage .x-guest:focus-visible {
-  animation-play-state: paused;
-}
-.x-scene.x-still .x-present:after {
-  transform: translateY(-12%) scale(0.88);
-}
-@media (max-width: 980px) {
-  .header-inner .x-hat {
-    top: 3px;
-  }
+.x-story { position: absolute; inset: 0; pointer-events: none; }
+.x-story button { pointer-events: auto; }
+.x-story:has(:focus-visible) *,
+.x-story:has(:focus-visible) *::after { animation-play-state: paused !important; }
+.x-still .xg-load { opacity: 0; }
+@media (max-width: 365px) {
+  .x-title p { font-size: 14px; }
+  .x-tools .x-gift { padding-inline: 29px 6px; background-size: 20px; }
 }

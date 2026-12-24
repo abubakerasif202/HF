@@ -1,7 +1,7 @@
 const { defineConfig } = require('@playwright/test');
 module.exports = defineConfig({
   testDir: __dirname,
-  testMatch: ['final.spec.cjs', 'targeted-regression.spec.cjs'],
+  testMatch: ['christmas.spec.cjs', 'final.spec.cjs', 'targeted-regression.spec.cjs'],
   timeout: 90_000,
   workers: 1,
   retries: 0,

@@ -823,7 +823,6 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
 export function HomePage() {
   return (
     <SiteFrame>
-      <Christmas />
       <section className="hero">
         <picture>
           <source
@@ -843,6 +842,7 @@ export function HomePage() {
           />
         </picture>
         <div className="hero-overlay" />
+        <Christmas />
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="hero-eyebrow">A truck for every move</p>

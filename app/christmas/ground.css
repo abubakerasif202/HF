@@ -1,0 +1,120 @@
+.xg-truck, .xg-roo, .xg-carton {
+  position: absolute;
+  bottom: 5px;
+  pointer-events: auto;
+}
+.xg-truck svg, .xg-roo svg {
+  width: 100%;
+  overflow: visible;
+  display: block;
+}
+.xg-truck::after, .xg-roo::after {
+  content: "";
+  position: absolute;
+  inset: 89% 1% -4%;
+  background: radial-gradient(ellipse, #090c0ece, transparent 71%);
+  pointer-events: none;
+}
+.xg-truck {
+  left: 51%;
+  width: min(30cqw, 112px);
+  animation: xg-park 14s ease-in-out both;
+}
+.xg-roo {
+  width: 60px;
+  left: calc(47% - 52px);
+  animation: xg-hop 14s ease-in-out both;
+  transform-origin: bottom;
+}
+.x-scene .xg-carton {
+  left: calc(24% - 22px);
+  bottom: 22px;
+  visibility: hidden;
+  width: 44px;
+  height: 44px;
+  background-image: url(/christmas/box.webp);
+  background-size: 30px;
+  animation: xg-save 14s ease-in-out both;
+}
+.xg-truck g, .xg-truck path, .xg-roo g {
+  animation-duration: 14s;
+  animation-fill-mode: both;
+  animation-timing-function: ease-in-out;
+}
+/* Reverse 1.7 body lengths. Matching easing keeps tyre travel at 314 * 1.7 / (2πr) turns. */
+.xg-truck .xg-front { animation-name: xg-steer; }
+.xg-truck .xg-rear { animation-name: xg-roll; }
+.xg-suspension { animation-name: xg-brake; }
+.xg-load { transform-origin: 10px 145px; opacity: 0; animation-name: xg-door; }
+.xg-window { animation-name: xg-down; }
+.xg-driver { transform-origin: 226px 130px; animation-name: xg-wave; }
+.xg-lamps { animation-name: xg-lights; }
+.xg-head { transform-origin: 96px 90px; animation-name: xg-look; }
+.xg-ear { transform-origin: 65px 35px; animation-name: xg-twitch; }
+.xg-arm { transform-origin: 100px 106px; transform: rotate(30deg); animation-name: xg-catch; }
+.xg-tail { transform-origin: 58px 181px; animation-name: xg-balance; }
+.xg-roo:is(:hover,:focus-visible) .xg-arm { animation: xg-greet .38s alternate 4; }
+.xg-truck:is(:hover,:focus-visible) .xg-lamps { filter: drop-shadow(0 0 10px #ffe7b3); }
+@keyframes xg-park {
+  0%, 50% { visibility: hidden; transform: translateX(170%); opacity: 0; }
+  54% { visibility: visible; opacity: 1; }
+  65%, 100% { transform: none; }
+}
+@keyframes xg-steer { 0%,50% { transform: rotate(2.832turn); } 65%,100% { transform: none; } }
+@keyframes xg-roll { 0%,50% { transform: rotate(3.398turn); } 65%,100% { transform: none; } }
+@keyframes xg-brake {
+  63%, 68% { transform: none; }
+  65% { transform: translateY(6px) rotate(-1deg); }
+  66.5% { transform: translateY(-4px); }
+}
+@keyframes xg-door {
+  0%, 64%, 78%, 100% { transform: scaleX(0); opacity: 0; }
+  68%, 75% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes xg-down { 0%,66% { transform: none; } 69%,100% { transform: translateY(12px); opacity: 0; } }
+@keyframes xg-wave {
+  70%, 74%, 78%, 82% { transform: rotate(20deg); }
+  72%, 76%, 80% { transform: rotate(-30deg); }
+}
+@keyframes xg-lights {
+  53%, 61%, 69%, 77%, 85% { filter: drop-shadow(0 0 9px #fffaf2); }
+  57%, 65%, 73%, 81% { opacity: .35; }
+}
+@keyframes xg-hop {
+  0%, 36%, 48%, 54% { transform: translateX(-16cqw); }
+  38%, 46% { transform: translateX(-16cqw) scaleY(.89); }
+  42% { transform: translate(-16cqw, -23px); }
+  57% { transform: translate(-12cqw, -13px); }
+  60% { transform: translateX(-8cqw); }
+  63% { transform: translate(-4cqw, -13px); }
+  66%, 74% { transform: none; }
+  83%, 100% { transform: translateX(-3cqw); }
+}
+@keyframes xg-save {
+  0%, 31.99%, 75%, 100% { visibility: hidden; opacity: 0; }
+  32% { visibility: visible; opacity: 1; transform: translateY(calc(102px - var(--xg-height, 210px))) rotate(-12deg); }
+  34% { transform: translate(1cqw, calc(99px - var(--xg-height, 210px))) rotate(14deg); animation-timing-function: ease-in; }
+  42% { transform: translate(7cqw, -23px) rotate(360deg); }
+  46% { transform: translate(7cqw, 4px) rotate(366deg); }
+  48%, 54% { transform: translateX(7cqw) rotate(360deg); }
+  57% { transform: translate(11cqw, -13px) rotate(360deg); }
+  60% { transform: translateX(15cqw) rotate(360deg); }
+  63% { transform: translate(19cqw, -13px) rotate(360deg); }
+  66%, 69% { transform: translateX(23cqw) rotate(360deg); }
+  72% { transform: translate(26cqw, -18px) rotate(350deg); opacity: 1; }
+  75% { transform: translate(28cqw, -5px) rotate(360deg) scale(.45); }
+}
+@media (max-width: 720px) { .xg-carton { --xg-height: 190px; } }
+@keyframes xg-look { 30%, 47% { transform: none; } 36%,42% { transform: rotate(-19deg); } }
+@keyframes xg-twitch { 33%,38%,42% { transform: none; } 36%,40% { transform: rotate(-23deg); } }
+@keyframes xg-catch {
+  36%, 76%, 89% { transform: rotate(30deg); }
+  42%, 69% { transform: rotate(-10deg); }
+  72%, 79%, 83%, 87% { transform: rotate(-64deg); }
+  81%, 85% { transform: rotate(-31deg); }
+}
+@keyframes xg-greet { from { transform: rotate(-42deg); } to { transform: rotate(-83deg); } }
+@keyframes xg-balance {
+  37%, 46%, 54%, 60%, 66% { transform: none; }
+  42%, 57%, 63% { transform: rotate(21deg); }
+}

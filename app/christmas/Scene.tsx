@@ -1,3 +1,6 @@
+import Flight from "./Flight";
+import Ground from "./Ground";
+import Extras, { Parcel } from "./Extras";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { season } from "./config";
@@ -74,14 +77,13 @@ export default function Scene() {
   const [found, setFound] = useState<string[]>([]);
   const [message, say] = useState("");
   const [paused, pause] = useState(false);
-  const [guest, visit] = useState(0);
-  const [reverse, turn] = useState(false);
+  const [shake, setShake] = useState(0);
   const [gift, setGift] = useState(false);
   const [lit, light] = useState(false);
   const root = useRef<HTMLElement>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const timer = useRef<number>(0);
-  const reduced = system || still;
+  const reduced = system || season.reducedMotion || still;
   const brand = document.querySelector(".site-header .header-inner");
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -103,22 +105,6 @@ export default function Scene() {
       clearTimeout(timer.current);
     };
   }, []);
-  useEffect(() => {
-    if (off || paused || reduced) return;
-    const next = setTimeout(
-      () => {
-        visit(0);
-        turn(Math.random() < 0.5);
-        replay((n) => n + 1);
-      },
-      60000 + Math.random() * 30000,
-    );
-    const swap = setInterval(() => visit((n) => (n + 1) % 3), 15000);
-    return () => {
-      clearTimeout(next);
-      clearInterval(swap);
-    };
-  }, [flight, off, paused, reduced]);
   function surprise(name: string, line: string) {
     const list = found.includes(name) ? found : [...found, name];
     setFound(list);
@@ -144,7 +130,6 @@ export default function Scene() {
     setOff(!off);
     modal.current?.close();
   }
-  const visitor = ["roo", "koala", "bird"][guest];
   return (
     <section
       ref={root}
@@ -163,9 +148,14 @@ export default function Scene() {
                 aria-label="Shake Santa’s hat"
                 onClick={(e) => {
                   e.preventDefault();
+                  setShake((n) => n + 1);
                   surprise("hat", "Blimey, it’s hot in Adelaide!");
                 }}
-              />,
+              >
+                <span key={shake} aria-hidden="true" className={shake ? "shake" : ""}>
+                  <i /><i />
+                </span>
+              </button>,
               brand,
             )}
           <div className="x-wrap">
@@ -197,7 +187,7 @@ export default function Scene() {
               )}
               {season.snow && !dry && (
                 <div aria-hidden="true" className="x-snow">
-                  {Array.from({ length: 32 }, (_, i) => (
+                  {Array.from({ length: matchMedia("(max-width: 720px)").matches ? 14 : 28 }, (_, i) => (
                     <i
                       key={i}
                       style={{
@@ -211,72 +201,16 @@ export default function Scene() {
                   ))}
                 </div>
               )}
-              {season.truck && (
-                <button
-                  key={"truck" + flight}
-                  className="x-truck"
-                  aria-label="Meet Santa in the HF truck"
-                  onClick={() =>
-                    surprise(
-                      "truck",
-                      "Santa’s sleigh is full. We brought a truck!",
-                    )
-                  }
-                />
-              )}
-              {season.animals && (
-                <button
-                  key={flight}
-                  className={"x-guest x-" + visitor}
-                  aria-label={
-                    [
-                      "Meet the kangaroo and joey",
-                      "Wake the koala",
-                      "Meet the cockatoo",
-                    ][guest]
-                  }
-                  onClick={() => {
-                    surprise(
-                      visitor,
-                      [
-                        "The joey’s packed and ready!",
-                        "Five more minutes…",
-                        "Who took my ribbon?",
-                      ][guest],
-                    );
-                    visit((n) => (n + 1) % 3);
-                  }}
-                />
-              )}
-              {season.flight && (
-                <div
-                  key={flight}
-                  className={"x-flight " + (reverse ? "x-reverse" : "")}
-                >
-                  <div className="x-team">
-                    <span className="x-trail" aria-hidden="true" />
-                    <button
-                      className="x-santa"
-                      aria-label="Wave to Santa"
-                      onClick={() => surprise("Santa", "Ho ho hold that box!")}
-                    />
-                    <button
-                      className="x-box"
-                      aria-label="Catch the HF box"
-                      onClick={() => surprise("box", "Phew! Nice catch.")}
-                    />
-                    {[0, 1, 2, 3].map((n) => (
-                      <button
-                        className="x-deer"
-                        key={n}
-                        aria-label={"Greet reindeer " + (n + 1)}
-                        style={{ animationDelay: -n * 0.22 + "s" }}
-                        onClick={() => surprise("deer", "Next stop, Adelaide!")}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+              <div key={flight} className="x-story">
+                {season.flight && <Flight surprise={surprise} />}
+                <Ground surprise={surprise} />
+                <Extras surprise={surprise} reduced={reduced} />
+                {season.flight && season.animals && season.truck && !reduced && (
+                  <span aria-hidden="true" className="x-speech x-line">
+                    Good thing we called HF Removals!
+                  </span>
+                )}
+              </div>
               <div role="status" className="x-speech">
                 {message}
               </div>
@@ -301,15 +235,14 @@ export default function Scene() {
       >
         {gift ? (
           <>
-            <div className="x-present" />
+            <Parcel />
             <h2>Merry Christmas, Adelaide!</h2>
             <p>
-              May your new home be filled with laughter, good company and a few
-              boxes that unpack themselves.
+              May your new home be filled with happiness, laughter and wonderful memories.
             </p>
-            <p>With love from the HF Removals Adelaide crew</p>
+            <p>From our family at HF Removals Adelaide to yours.</p>
             <a href="#quote" onClick={() => modal.current?.close()}>
-              Get my free moving quote
+              Get My Free Moving Quote
             </a>
           </>
         ) : (
@@ -332,7 +265,7 @@ export default function Scene() {
               <input
                 type="checkbox"
                 checked={reduced}
-                disabled={system}
+                disabled={system || season.reducedMotion}
                 onChange={() => {
                   setStill(!still);
                   save("still", !still);
@@ -343,8 +276,6 @@ export default function Scene() {
             {season.flight && !reduced && (
               <button
                 onClick={() => {
-                  visit(0);
-                  turn(false);
                   replay((n) => n + 1);
                   modal.current?.close();
                 }}
@@ -356,7 +287,7 @@ export default function Scene() {
           </>
         )}
         <button onClick={() => modal.current?.close()}>
-          {gift ? "Continue exploring" : "Done"}
+          {gift ? "Continue Exploring" : "Done"}
         </button>
       </dialog>
     </section>

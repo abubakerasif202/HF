@@ -1,0 +1,211 @@
+/* Individual layers share the source crop so their edges register at rest. */
+.site-header .header-inner .x-hat {
+  background-image: none;
+  left: 3px;
+  filter: drop-shadow(0 2px 2px #001b1980);
+}
+.x-hat span, .x-hat i,
+.x-parcel span, .x-lid i,
+.x-ribbon span, .x-ribbon i, .x-peek span {
+  position: absolute;
+  inset: 0;
+}
+.x-hat i {
+  background: url(/christmas/hat.webp) center/100% 100%;
+  clip-path: polygon(0 0,100% 0,100% 43%,77% 44%,71% 59%,78% 76%,78% 100%,0 100%);
+}
+.x-hat i + i {
+  clip-path: ellipse(14% 17% at 85% 60%);
+  transform-origin: 85% 43%;
+  animation: x-swing 3s ease-in-out infinite;
+}
+.x-hat .shake { animation: x-wiggle .6s; }
+.x-hat .shake::after, .x-parcel b::after, .x-gift::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+}
+.x-hat .shake::after {
+  top: 60%;
+  left: 50%;
+  box-shadow: 15px -7px white, 14px 6px white, -9px -9px white, -12px 9px white, 0 12px white;
+  animation: x-flurry .8s both;
+}
+body:has(.x-still) .x-hat * { animation: none; }
+body:has(.x-still) .x-hat .shake::after { display: none; }
+@keyframes x-swing {
+  25% { rotate: -17deg; }
+  70% { rotate: 12deg; }
+}
+@keyframes x-wiggle {
+  25% { rotate: 13deg; }
+  65% { rotate: -8deg; }
+}
+@keyframes x-flurry {
+  from { scale: .3; }
+  to { scale: 2.5; opacity: 0; }
+}
+
+.x-tools .x-gift { position: relative; }
+.x-gift::after {
+  top: 14%;
+  left: 15%;
+  opacity: 0;
+  box-shadow: 0 0 7px 2px #ffe7b3;
+  animation: x-glint 6s infinite;
+}
+@keyframes x-glint {
+  6%, 16% { opacity: 1; }
+  11%, 22% { opacity: 0; }
+}
+.x-parcel {
+  position: relative;
+  width: 82px;
+  height: 86px;
+  margin: 36px auto 0;
+  filter: drop-shadow(0 6px 4px #001b1980);
+}
+.x-parcel .x-pop {
+  background: url(/christmas/koala.webp) center/contain no-repeat;
+  translate: 0 -42%;
+  animation: x-pop .7s .74s both;
+}
+.x-wrap-base, .x-lid i {
+  background: url(/christmas/gift.webp) center/100% 100%;
+}
+.x-wrap-base { clip-path: polygon(0 43%,50% 56%,100% 43%,100% 100%,0 100%); }
+.x-lid {
+  translate: 94% -54%;
+  rotate: 32deg;
+  animation: x-unbox .68s .43s both;
+}
+.x-lid i:first-child { clip-path: polygon(0 21%,50% 30%,100% 21%,100% 44%,50% 57%,0 44%); }
+.x-lid i + i {
+  clip-path: polygon(0 0,51% 0,51% 25%,22% 55%,0 55%);
+  transform-origin: 50% 24%;
+  rotate: -26deg;
+  animation: x-untie .55s both;
+}
+.x-lid i:last-child {
+  clip-path: polygon(50% 0,100% 0,100% 55%,78% 55%,50% 25%);
+  rotate: 26deg;
+}
+.x-parcel b { position: absolute; inset: 18% 49% 48%; }
+.x-parcel b::after {
+  height: 8px;
+  background: #d4af37;
+  opacity: 0;
+  animation: x-toss 1.1s .7s both;
+}
+.x-parcel b:nth-child(even)::after { background: #fffaf2; animation-delay: .85s; }
+@keyframes x-toss {
+  20% { opacity: 1; }
+  to { translate: 0 -70px; rotate: 310deg; opacity: 0; }
+}
+@keyframes x-untie { from { rotate: 0deg; } }
+@keyframes x-unbox {
+  from { translate: 0; rotate: 0deg; }
+  65% { translate: 71% -69%; rotate: 16deg; }
+}
+@keyframes x-pop {
+  from { translate: 0 4%; scale: .3; opacity: 0; }
+  66% { translate: 0 -53%; }
+}
+.x-parcel ~ h2, .x-parcel ~ p { animation: x-reveal .5s .85s both; }
+@keyframes x-reveal { from { opacity: 0; } }
+
+.x-stage .x-snooze, .x-stage .x-ribbon, .x-stage .x-peek {
+  position: absolute;
+  width: clamp(44px, 13%, 64px);
+  height: clamp(44px, 13cqw, 64px);
+  right: 2%;
+  bottom: 4%;
+  filter: drop-shadow(0 3px 2px #001b19a6);
+}
+.x-stage .x-snooze {
+  background: url(/christmas/box.webp) center bottom/74% auto no-repeat;
+}
+.x-snooze span {
+  position: absolute;
+  inset: -31% 12% 46%;
+  background: url(/christmas/koala.webp) center/100% 100%;
+  transform-origin: bottom;
+}
+.x-snooze .awake { animation: x-look 4s; }
+.x-snooze i, .x-snooze b {
+  position: absolute;
+  inset: 39% 51% 54% 43%;
+  background: radial-gradient(circle at 38% 28%,white 12%,#171717 20%);
+  border-radius: 50%;
+  opacity: 0;
+}
+.x-snooze i + i { inset: 28% 26% 65% 68%; }
+.x-snooze b { inset: 46% 36% 45% 58%; background: #442325; }
+.x-snooze .awake i { animation: x-blink 4s; }
+.x-snooze .awake b { animation: x-yawn 4s; }
+@keyframes x-blink {
+  9%,32%,39%,72% { opacity: 1; }
+  36%,83% { opacity: 0; }
+}
+@keyframes x-yawn { 60%,90% { opacity: 0; } 72% { opacity: 1; scale: 1.5; } }
+@keyframes x-look {
+  18% { rotate: 9deg; translate: 0 -7%; }
+  52% { rotate: -7deg; }
+}
+.x-stage .x-ribbon {
+  bottom: calc(4% + clamp(58px, 17cqw, 84px));
+  animation: x-deliver 14s both;
+}
+.x-ribbon i {
+  background: url(/christmas/bird.webp) center/100% 100%;
+  clip-path: polygon(0 0,60% 0,60% 14%,31% 25%,38% 42%,100% 42%,100% 100%,0 100%);
+}
+.x-ribbon i:nth-child(2) {
+  clip-path: polygon(0 0,100% 0,100% 42%,38% 42%,31% 25%,60% 14%);
+  transform-origin: 55% 40%;
+  animation: x-swing 5s infinite;
+}
+.x-ribbon i:last-child {
+  clip-path: polygon(0 95%,16% 58%,42% 44%,54% 47%,54% 68%,29% 84%);
+  transform-origin: 50% 50%;
+  animation: x-wing .28s 11.2s 9;
+}
+.x-ribbon .flutter { animation: x-snatch 1s; }
+.x-ribbon .flutter i:last-child { animation: x-wing .24s 4; }
+@keyframes x-wing { 50% { rotate: 65deg; } }
+@keyframes x-snatch { 25% { rotate: 14deg; } 60% { translate: -18% -29%; } }
+@keyframes x-deliver {
+  0%,78% { scale: -1 1; }
+  80% { scale: -1 1; translate: 0 6px; }
+  89% { scale: -1 1; translate: calc(-85cqw + 44px) -39px; }
+  90% { scale: 1 1; translate: calc(-85cqw + 44px) -39px; }
+  97% { translate: -20% -14px; }
+}
+.x-stage .x-peek {
+  left: 0;
+  right: auto;
+  animation: x-appear 14s both;
+}
+.x-peek span {
+  background: url(/christmas/deer.webp) right top/175% auto no-repeat;
+  clip-path: polygon(0 0,82% 0,82% 42%,100% 42%,100% 78%,70% 78%,70% 100%,0 100%);
+  rotate: var(--look,0deg);
+}
+.x-peek span::after {
+  content: "";
+  position: absolute;
+  inset: 42% 4% 48% 86%;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px #c8102e;
+  background: #c8102e;
+}
+.x-peek:hover span::after { box-shadow: 0 0 9px 4px #c8102e; background: #ff9c92; }
+.x-peek .hide { animation: x-hide 2s; }
+@keyframes x-hide { 20%,70% { translate: -115%; } }
+@keyframes x-appear {
+  0%,95% { visibility: hidden; translate: -110%; }
+  100% { visibility: visible; translate: 0; }
+}
