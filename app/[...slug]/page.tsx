@@ -30,8 +30,8 @@ function contentTitle(page: NonNullable<ReturnType<typeof findContentPage>>) {
   if (page.kind === "service") {
     const titles: Record<string, string> = {
       "residential-removals": "House Removals Adelaide | HF Removals Adelaide",
-      "furniture-removals": "Furniture Removalists Adelaide | HF Removals Adelaide",
-      "office-commercial-removals": "Office Removals Adelaide | Furniture Movers | HF Removals",
+      "furniture-removals": "Furniture Removalists Adelaide | HF Removals",
+      "office-commercial-removals": "Office Removals Adelaide | Furniture Movers | HF",
       "interstate-removals": "Interstate Removalists Adelaide | HF Removals Adelaide",
       backloading: "Backloading Adelaide | HF Removals Adelaide",
       "packing-unpacking": "Packing & Unpacking Adelaide | HF Removals Adelaide",

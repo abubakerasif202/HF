@@ -688,3 +688,31 @@ test("published prices carry a small GST note", async () => {
     assert.match(html, /<small class="gst-note">excl\. GST<\/small>/, path);
   }
 });
+
+test("priority services remain distinct and legacy interstate routes resolve to their hub", async () => {
+  const origin = "https://www.hfremovalsadelaide.com.au";
+  for (const [path, title, detail] of [
+    ["/services/furniture-removals", /Furniture Removalists Adelaide/, /Photograph tight turns/],
+    ["/services/office-commercial-removals", /Office Removals Adelaide.*Furniture Movers/, /reserve the loading dock or goods lift/],
+    ["/services/residential-removals", /House Removals Adelaide/, /release the goods lift/],
+    ["/services/interstate-removals", /Interstate Removalists Adelaide/, /serves moves between Adelaide and Melbourne in both directions/],
+  ]) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.match(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "", title);
+    assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+    assert.match(html, detail);
+  }
+  const pricing = await (await render("/pricing")).text();
+  assert.ok(pricing.includes('href="/services/furniture-removals">moving selected furniture</a>'));
+  assert.ok(pricing.includes('href="/services/residential-removals">whole-home removals</a>'));
+  const sitemap = await (await render("/sitemap.xml")).text();
+  for (const route of ["adelaide-sydney", "adelaide-perth"]) {
+    const path = `/interstate/${route}`;
+    const response = await render(path, { redirect: "manual" });
+    assert.equal(response.status, 308, path);
+    assert.equal(new URL(response.headers.get("location"), origin).pathname, "/services/interstate-removals");
+    assert.ok(!sitemap.includes(path), path);
+  }
+});
